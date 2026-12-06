@@ -5,8 +5,8 @@
 //   <script src="supabase-integration.js"></script>
 // =====================================================
 
-const SUPABASE_URL = 'https://zyjzrltqevlgpzcvviwq.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_k9-XaseP45fCVkrvemlMSQ_230n9mcw';
+const SUPABASE_URL = 'https://peemxiwjpiwmkbnbxkrl.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_BbJiCfie0TtlCAWKzQBv5g_E02OqUmp';
 
 const sb =
   SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase
