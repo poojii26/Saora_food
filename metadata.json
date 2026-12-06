@@ -1,0 +1,6 @@
+{
+  "name": "CraveLane",
+  "description": "Online food delivery marketplace and kitchen operations portal with customer ordering, restaurant owner menu management, admin user access, and Supabase persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
