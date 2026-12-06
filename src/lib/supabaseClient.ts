@@ -1,8 +1,8 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { SupabaseLoginEvent } from '../types/delivery';
 
-const DEFAULT_SUPABASE_URL = '';
-const DEFAULT_SUPABASE_ANON_KEY = '';
+const DEFAULT_SUPABASE_URL = 'https://zyjzrltqevlgpzcvviwq.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_k9-XaseP45fCVkrvemlMSQ_230n9mcw';
 
 let clientPromise: Promise<SupabaseClient | null> | null = null;
 let cachedClient: SupabaseClient | null = null;
