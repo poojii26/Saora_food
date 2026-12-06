@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {
   addMenuItem,
   authenticateUser,
+  hashPassword,
   placeOrder,
+  reconcileSeededDemoUsers,
   registerCustomerSelf,
   registerOwnerSelf,
   seedDatabase,
@@ -152,4 +154,47 @@ test('Admin login and user access control', () => {
     'CUSTOMER'
   );
   assert.ok(blockedLogin.error);
+});
+
+test('Stale demo credentials reconcile cleanly while preserving custom accounts and suspensions', () => {
+  const seeded = seedDatabase();
+  const staleUsers = [
+    {
+      ...seeded.users.find((u) => u.id === 'U-ADM')!,
+      user: 'admin',
+      pw: hashPassword('old-admin-pw'),
+      name: 'Old Admin',
+    },
+    {
+      ...seeded.users.find((u) => u.id === 'U-C1')!,
+      user: 'old.customer@example.com',
+      pw: hashPassword('old-cust-pw'),
+      active: false,
+    },
+    {
+      id: 'U-C-9999',
+      user: 'custom@example.com',
+      pw: hashPassword('Custom@123'),
+      role: 'CUSTOMER' as const,
+      name: 'Custom User',
+      email: 'custom@example.com',
+      phone: '+91 90000 00000',
+      active: true,
+      loginCount: 1,
+    },
+  ];
+
+  const { users, changed } = reconcileSeededDemoUsers(staleUsers, seeded.users);
+  assert.equal(changed, true);
+
+  const reconciledDb = { ...seeded, users };
+  assert.ok(authenticateUser(reconciledDb, 'POOJITHA', 'poojitha123', 'ADMIN').user);
+  assert.ok(
+    authenticateUser(reconciledDb, 'kitchen.spice@cravelane.in', 'Kitchen@2026', 'OWNER')
+      .user
+  );
+  assert.ok(authenticateUser(reconciledDb, 'custom@example.com', 'Custom@123', 'CUSTOMER').user);
+  assert.ok(
+    authenticateUser(reconciledDb, 'rohan.mehta@gmail.com', 'Crave@2026', 'CUSTOMER').error
+  );
 });

@@ -9,6 +9,7 @@ import {
 import {
   HERO_BANNER_IMAGE,
   RESTAURANT_IMAGES,
+  reconcileSeededDemoUsers,
   saveDatabase,
   seedDatabase,
 } from './deliveryStore';
@@ -289,42 +290,48 @@ export async function loadDeliveryDBFromSupabase(): Promise<DeliveryDB | null> {
         .limit(120),
     ]);
 
-    if (
-      usersRes.error ||
-      restRes.error ||
-      menuRes.error ||
-      ordersRes.error ||
-      logRes.error
-    ) {
+    if (usersRes.error && restRes.error && menuRes.error) {
       return null;
     }
 
     const seeded = seedDatabase();
-    const userRows = (usersRes.data || []) as AppUserRow[];
-    const restRows = (restRes.data || []) as RestaurantRow[];
-    const menuRows = (menuRes.data || []) as MenuItemRow[];
+    const userRows = !usersRes.error ? ((usersRes.data || []) as AppUserRow[]) : [];
+    const restRows = !restRes.error ? ((restRes.data || []) as RestaurantRow[]) : [];
+    const menuRows = !menuRes.error ? ((menuRes.data || []) as MenuItemRow[]) : [];
 
     if (userRows.length === 0 || restRows.length === 0 || menuRows.length === 0) {
       await seedSupabaseDatabase(seeded);
     }
 
-    const users =
+    const rawUsers =
       userRows.length > 0 ? userRows.map(fromUserRow) : seeded.users;
+    const reconciled = reconcileSeededDemoUsers(rawUsers, seeded.users);
+
+    if (reconciled.changed && userRows.length > 0) {
+      const seededIds = new Set(seeded.users.map((u) => u.id));
+      const driftedRows = reconciled.users
+        .filter((u) => seededIds.has(u.id))
+        .map(toUserRow);
+      if (driftedRows.length > 0) {
+        void sb.from('app_users').upsert(driftedRows, { onConflict: 'id' });
+      }
+    }
+
     const restaurants =
       restRows.length > 0 ? restRows.map(fromRestaurantRow) : seeded.restaurants;
     const menuItems =
       menuRows.length > 0 ? menuRows.map(fromMenuItemRow) : seeded.menuItems;
 
     const nextDb: DeliveryDB = {
-      users,
+      users: reconciled.users,
       restaurants,
       menuItems,
       orders:
-        (ordersRes.data || []).length > 0
+        !ordersRes.error && (ordersRes.data || []).length > 0
           ? ((ordersRes.data || []) as OrderRow[]).map(fromOrderRow)
           : seeded.orders,
       log:
-        (logRes.data || []).length > 0
+        !logRes.error && (logRes.data || []).length > 0
           ? ((logRes.data || []) as AuditLogRow[])
           : seeded.log,
     };

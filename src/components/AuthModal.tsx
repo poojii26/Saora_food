@@ -69,6 +69,8 @@ export function AuthModal({
   const handleRoleChange = (nextRole: Role) => {
     setRole(nextRole);
     if (nextRole === 'ADMIN') setMode('login');
+    setIdentifier('');
+    setPassword('');
     setError(null);
   };
 

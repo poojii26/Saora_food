@@ -508,6 +508,48 @@ export function seedDatabase(): DeliveryDB {
   return { users, restaurants, menuItems, orders, log };
 }
 
+export function reconcileSeededDemoUsers(
+  users: User[],
+  seededUsers: User[] = seedDatabase().users
+): { users: User[]; changed: boolean } {
+  const seededById = new Map(seededUsers.map((u) => [u.id, u]));
+  let changed = false;
+
+  const updated = users.map((u) => {
+    const seeded = seededById.get(u.id);
+    if (!seeded) return u;
+    if (
+      u.user !== seeded.user ||
+      u.pw !== seeded.pw ||
+      u.role !== seeded.role ||
+      u.name !== seeded.name ||
+      u.email !== seeded.email
+    ) {
+      changed = true;
+      return {
+        ...u,
+        user: seeded.user,
+        pw: seeded.pw,
+        role: seeded.role,
+        name: seeded.name,
+        email: seeded.email,
+        restaurantId: u.restaurantId ?? seeded.restaurantId,
+      };
+    }
+    return u;
+  });
+
+  const existingIds = new Set(updated.map((u) => u.id));
+  for (const seeded of seededUsers) {
+    if (!existingIds.has(seeded.id)) {
+      updated.push(seeded);
+      changed = true;
+    }
+  }
+
+  return { users: updated, changed };
+}
+
 export function loadDatabase(): DeliveryDB {
   const seeded = seedDatabase();
   try {
@@ -520,8 +562,13 @@ export function loadDatabase(): DeliveryDB {
         Array.isArray(parsed.menuItems) &&
         Array.isArray(parsed.orders)
       ) {
+        const reconciled =
+          parsed.users.length > 0
+            ? reconcileSeededDemoUsers(parsed.users, seeded.users)
+            : { users: seeded.users, changed: true };
+
         const hydrated: DeliveryDB = {
-          users: parsed.users.length > 0 ? parsed.users : seeded.users,
+          users: reconciled.users,
           restaurants:
             parsed.restaurants.length > 0
               ? parsed.restaurants
@@ -531,6 +578,9 @@ export function loadDatabase(): DeliveryDB {
           orders: parsed.orders,
           log: Array.isArray(parsed.log) ? parsed.log : seeded.log,
         };
+        if (reconciled.changed) {
+          saveDatabase(hydrated);
+        }
         return hydrated;
       }
     }
