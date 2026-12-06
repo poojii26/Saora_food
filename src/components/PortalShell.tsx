@@ -14,6 +14,7 @@ import {
   ShoppingBag,
   Leaf,
   RefreshCw,
+  MapPin,
 } from 'lucide-react';
 import {
   CartItem,
@@ -307,81 +308,145 @@ export function PortalShell({
   return (
     <div className="min-h-screen bg-[#FAF8F4] text-[#18261B] dark:bg-[#0D1510] dark:text-[#F4F5EF]">
       {/* Portal Top Bar */}
-      <header className="no-print sticky top-0 z-20 border-b border-[#E3DED3] bg-[#FAF8F4]/90 backdrop-blur-md dark:border-[#263B2D] dark:bg-[#0D1510]/90">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3.5">
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="font-display text-lg font-extrabold tracking-tight text-[#18261B] whitespace-nowrap dark:text-[#F4F5EF]">
-              Savora
+      <header className="no-print sticky top-0 z-30 border-b border-[#162B20] bg-[#081811]/95 text-[#E8EFEA] backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F59E0B] text-[#081811] shadow-xs">
+              <MapPin className="h-4 w-4 stroke-[2.4]" />
             </span>
-            <span className="text-xs font-medium text-[#617364] whitespace-nowrap dark:text-[#A7B8AA]">
-              ·{' '}
-              {me.role === 'CUSTOMER'
-                ? 'Customer'
-                : me.role === 'OWNER'
-                  ? 'Restaurant Owner'
-                  : 'Admin'}
+            <span className="font-display text-xl font-extrabold tracking-tight text-white whitespace-nowrap">
+              Savora
             </span>
           </div>
 
           <nav
             aria-label="Portal navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-6 text-sm font-medium md:flex"
           >
-            {navItems.map(([key, label]) => (
+            {navItems.map(([key, label]) => {
+              const displayLabel =
+                me.role === 'CUSTOMER' && key === 'orders'
+                  ? `Orders (${myOrders.length})`
+                  : me.role === 'OWNER' && key === 'orders'
+                    ? `Orders (${ownerOrders.length})`
+                    : me.role === 'CUSTOMER' && key === 'home'
+                      ? 'Menu'
+                      : label;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => onChangeTab(key)}
+                  className={`border-b-2 py-1 transition-colors whitespace-nowrap shrink-0 ${
+                    activeTab === key
+                      ? 'border-[#F59E0B] font-semibold text-[#F59E0B]'
+                      : 'border-transparent text-[#CBD5CE] hover:text-white'
+                  }`}
+                >
+                  {displayLabel}
+                </button>
+              );
+            })}
+            {me.role === 'CUSTOMER' && (
               <button
-                key={key}
                 type="button"
-                onClick={() => onChangeTab(key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  activeTab === key
-                    ? 'bg-[#C2410C] text-white dark:bg-[#F97316] dark:text-[#0D1510]'
-                    : 'text-[#4F6253] hover:bg-[#ECF4EE] hover:text-[#18261B] dark:text-[#A7B8AA] dark:hover:bg-[#192A20] dark:hover:text-[#F4F5EF]'
-                }`}
+                onClick={() => {
+                  onChangeTab('home');
+                  requestAnimationFrame(() => {
+                    document
+                      .getElementById('cart-panel')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  });
+                }}
+                className="border-b-2 border-transparent py-1 text-[#CBD5CE] transition-colors hover:text-white whitespace-nowrap shrink-0"
               >
-                {label}
+                Cart ({cart.reduce((s, c) => s + c.qty, 0)})
               </button>
-            ))}
+            )}
+            <button
+              type="button"
+              onClick={onLogout}
+              className="inline-flex items-center gap-1.5 border-b-2 border-transparent py-1 text-[#CBD5CE] transition-colors hover:text-white whitespace-nowrap shrink-0"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Sign out
+            </button>
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden max-w-[140px] truncate text-xs font-semibold text-[#4F6253] sm:inline dark:text-[#A7B8AA]">
+            <span className="hidden max-w-[130px] truncate text-xs font-medium text-[#9DB3A6] lg:inline">
               {me.name}
             </span>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label="Toggle color theme"
-              className="rounded-lg border border-[#E3DED3] bg-white p-2 text-[#4F6253] transition-colors hover:text-[#18261B] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#A7B8AA] dark:hover:text-[#F4F5EF]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1E3529] bg-[#12261C] text-[#F59E0B] transition-colors hover:bg-[#193326]"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <button
-              type="button"
-              onClick={onLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E3DED3] bg-white px-3 py-1.5 text-xs font-semibold text-[#18261B] transition-colors hover:bg-[#ECF4EE] whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#F4F5EF] dark:hover:bg-[#192A20]"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign out
-            </button>
+
+            {me.role === 'CUSTOMER' ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onChangeTab('home');
+                  requestAnimationFrame(() => {
+                    document
+                      .getElementById('cart-panel')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  });
+                }}
+                className="font-mono-tabular inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-sm font-bold text-[#081811] transition-colors hover:bg-[#FBBF24] whitespace-nowrap shrink-0"
+              >
+                <ShoppingBag className="h-4 w-4 stroke-[2.2]" />
+                {cart.length > 0 ? `Checkout · ${formatInr(cartTotal)}` : 'Order food'}
+              </button>
+            ) : me.role === 'OWNER' ? (
+              <button
+                type="button"
+                onClick={() => onChangeTab('listings')}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-sm font-bold text-[#081811] transition-colors hover:bg-[#FBBF24] whitespace-nowrap shrink-0"
+              >
+                <Plus className="h-4 w-4 stroke-[2.4]" />
+                Add dish
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-sm font-bold text-[#081811] transition-colors hover:bg-[#FBBF24] whitespace-nowrap shrink-0"
+              >
+                <LogOut className="h-4 w-4 stroke-[2.2]" />
+                Sign out
+              </button>
+            )}
           </div>
         </div>
 
         {/* Mobile Nav Strip */}
-        <div className="flex gap-1 overflow-x-auto border-t border-[#E3DED3] px-4 py-2 md:hidden dark:border-[#263B2D]">
+        <div className="flex items-center gap-5 overflow-x-auto border-t border-[#162B20] px-6 py-2 text-xs font-medium md:hidden">
           {navItems.map(([key, label]) => (
             <button
               key={key}
               type="button"
               onClick={() => onChangeTab(key)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${
+              className={`border-b-2 py-0.5 whitespace-nowrap shrink-0 ${
                 activeTab === key
-                  ? 'bg-[#C2410C] text-white dark:bg-[#F97316] dark:text-[#0D1510]'
-                  : 'text-[#617364] dark:text-[#A7B8AA]'
+                  ? 'border-[#F59E0B] font-semibold text-[#F59E0B]'
+                  : 'border-transparent text-[#CBD5CE]'
               }`}
             >
-              {label}
+              {me.role === 'CUSTOMER' && key === 'home' ? 'Menu' : label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={onLogout}
+            className="py-0.5 text-[#CBD5CE] whitespace-nowrap shrink-0"
+          >
+            Sign out
+          </button>
         </div>
       </header>
 
@@ -564,7 +629,7 @@ export function PortalShell({
             </div>
 
             {/* Sticky Cart & Checkout Panel */}
-            <aside className="lg:sticky lg:top-20 lg:col-span-4">
+            <aside id="cart-panel" className="lg:sticky lg:top-20 lg:col-span-4">
               <form
                 onSubmit={handleCheckout}
                 className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]"

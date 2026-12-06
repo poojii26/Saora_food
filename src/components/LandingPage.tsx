@@ -10,6 +10,8 @@ import {
   Moon,
   ArrowRight,
   Leaf,
+  MapPin,
+  ShoppingBag,
 } from 'lucide-react';
 import {
   CustomerRegistrationInput,
@@ -47,6 +49,7 @@ export function LandingPage({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCuisine, setSelectedCuisine] = useState('All');
   const [vegOnly, setVegOnly] = useState(false);
+  const [activeNav, setActiveNav] = useState<'menu' | 'register'>('menu');
 
   const cuisines = ['All', ...Array.from(new Set(db.restaurants.map((r) => r.cuisine)))];
 
@@ -75,57 +78,138 @@ export function LandingPage({
 
   return (
     <div id="top" className="min-h-screen bg-[#FAF8F4] text-[#18261B] dark:bg-[#0D1510] dark:text-[#F4F5EF]">
-      {/* 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-20 border-b border-[#E3DED3] bg-[#FAF8F4]/90 backdrop-blur-md dark:border-[#263B2D] dark:bg-[#0D1510]/90">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-3.5">
-          {/* Zone 1: Brand wordmark */}
+      {/* Top Navigation Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#162B20] bg-[#081811]/95 text-[#E8EFEA] backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3">
+          {/* Brand Lockup */}
           <a
             href="#top"
-            className="font-display text-xl font-extrabold tracking-tight text-[#18261B] whitespace-nowrap shrink-0 dark:text-[#F4F5EF]"
+            onClick={() => setActiveNav('menu')}
+            className="flex items-center gap-2.5 whitespace-nowrap shrink-0"
           >
-            Savora
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F59E0B] text-[#081811] shadow-xs">
+              <MapPin className="h-4 w-4 stroke-[2.4]" />
+            </span>
+            <span className="font-display text-xl font-extrabold tracking-tight text-white">
+              Savora
+            </span>
           </a>
 
-          {/* Zone 2: 4 concise single-line text links */}
+          {/* Center Text Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 text-sm font-medium text-[#4F6253] md:flex dark:text-[#A7B8AA]"
+            className="hidden items-center gap-6 text-sm font-medium md:flex"
           >
             <a
               href="#kitchens"
-              className="hover:text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#FB923C]"
+              onClick={() => setActiveNav('menu')}
+              className={`border-b-2 py-1 transition-colors whitespace-nowrap shrink-0 ${
+                activeNav === 'menu'
+                  ? 'border-[#F59E0B] font-semibold text-[#F59E0B]'
+                  : 'border-transparent text-[#CBD5CE] hover:text-white'
+              }`}
             >
-              Kitchens
+              Menu
             </a>
+            <button
+              type="button"
+              onClick={() => onOpenPortal('CUSTOMER', 'login')}
+              className="border-b-2 border-transparent py-1 text-[#CBD5CE] transition-colors hover:text-white whitespace-nowrap shrink-0"
+            >
+              Login
+            </button>
             <a
               href="#register"
-              className="hover:text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#FB923C]"
+              onClick={() => setActiveNav('register')}
+              className={`border-b-2 py-1 transition-colors whitespace-nowrap shrink-0 ${
+                activeNav === 'register'
+                  ? 'border-[#F59E0B] font-semibold text-[#F59E0B]'
+                  : 'border-transparent text-[#CBD5CE] hover:text-white'
+              }`}
             >
               Register
             </a>
             <button
               type="button"
               onClick={() => onOpenPortal('OWNER', 'login')}
-              className="hover:text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#FB923C]"
+              className="border-b-2 border-transparent py-1 text-[#CBD5CE] transition-colors hover:text-white whitespace-nowrap shrink-0"
             >
-              Restaurant portal
+              Restaurant
             </button>
             <button
               type="button"
               onClick={() => onOpenPortal('ADMIN', 'login')}
-              className="hover:text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#FB923C]"
+              className="border-b-2 border-transparent py-1 text-[#CBD5CE] transition-colors hover:text-white whitespace-nowrap shrink-0"
             >
-              Admin console
+              Admin
             </button>
           </nav>
 
-          {/* Zone 3: 1 primary action */}
+          {/* Right Controls: Theme Toggle + Primary CTA */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label="Toggle color theme"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1E3529] bg-[#12261C] text-[#F59E0B] transition-colors hover:bg-[#193326]"
+            >
+              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenPortal('CUSTOMER', 'login')}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-sm font-bold text-[#081811] transition-colors hover:bg-[#FBBF24] whitespace-nowrap shrink-0"
+            >
+              <ShoppingBag className="h-4 w-4 stroke-[2.2]" />
+              Order food
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Strip */}
+        <div className="flex items-center gap-5 overflow-x-auto border-t border-[#162B20] px-6 py-2 text-xs font-medium md:hidden">
+          <a
+            href="#kitchens"
+            onClick={() => setActiveNav('menu')}
+            className={`border-b-2 py-0.5 whitespace-nowrap shrink-0 ${
+              activeNav === 'menu'
+                ? 'border-[#F59E0B] font-semibold text-[#F59E0B]'
+                : 'border-transparent text-[#CBD5CE]'
+            }`}
+          >
+            Menu
+          </a>
           <button
             type="button"
             onClick={() => onOpenPortal('CUSTOMER', 'login')}
-            className="rounded-lg bg-[#C2410C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
+            className="py-0.5 text-[#CBD5CE] whitespace-nowrap shrink-0"
           >
-            Order food
+            Login
+          </button>
+          <a
+            href="#register"
+            onClick={() => setActiveNav('register')}
+            className={`border-b-2 py-0.5 whitespace-nowrap shrink-0 ${
+              activeNav === 'register'
+                ? 'border-[#F59E0B] font-semibold text-[#F59E0B]'
+                : 'border-transparent text-[#CBD5CE]'
+            }`}
+          >
+            Register
+          </a>
+          <button
+            type="button"
+            onClick={() => onOpenPortal('OWNER', 'login')}
+            className="py-0.5 text-[#CBD5CE] whitespace-nowrap shrink-0"
+          >
+            Restaurant
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenPortal('ADMIN', 'login')}
+            className="py-0.5 text-[#CBD5CE] whitespace-nowrap shrink-0"
+          >
+            Admin
           </button>
         </div>
       </header>
