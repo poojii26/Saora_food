@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 
-const DEFAULT_SUPABASE_URL = '';
-const DEFAULT_SUPABASE_ANON_KEY = '';
+const DEFAULT_SUPABASE_URL = 'https://zyjzrltqevlgpzcvviwq.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_k9-XaseP45fCVkrvemlMSQ_230n9mcw';
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
