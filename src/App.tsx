@@ -250,7 +250,7 @@ function AppInner() {
           role: 'customer',
         });
       }
-      pushToast(`Welcome to CraveLane, ${result.user.name}.`);
+      pushToast(`Welcome to Savora, ${result.user.name}.`);
     } else if (result.errorMessage) {
       pushToast(result.errorMessage, true);
     }

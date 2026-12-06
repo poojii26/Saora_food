@@ -308,7 +308,7 @@ export function PortalShell({
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3.5">
           <div className="flex items-center gap-3 shrink-0">
             <span className="font-display text-lg font-semibold tracking-tight text-[#141715] whitespace-nowrap dark:text-[#edf2ef]">
-              CraveLane
+              Savora
             </span>
             <span className="text-xs font-medium text-[#4e5953] whitespace-nowrap dark:text-[#9eb0a6]">
               ·{' '}

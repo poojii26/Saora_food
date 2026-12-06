@@ -251,7 +251,7 @@ export function AuthModal({
             </button>
 
             <p className="text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-              All accounts, food listings, and orders synchronize with your CraveLane Supabase database.
+              All accounts, food listings, and orders synchronize with your Savora Supabase database.
             </p>
           </form>
         )}

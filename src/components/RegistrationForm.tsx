@@ -400,7 +400,7 @@ export function RegistrationForm({
           className="mt-0.5 h-4 w-4 rounded border-[#d6ddd8] text-[#0f6b4b] focus:ring-[#0f6b4b]"
         />
         <span>
-          I agree to CraveLane order fulfillment, kitchen hygiene, and account policies.
+          I agree to Savora order fulfillment, kitchen hygiene, and account policies.
         </span>
       </label>
 

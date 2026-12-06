@@ -78,7 +78,7 @@ export function LandingPage({
             href="#top"
             className="font-display text-xl font-semibold tracking-tight text-[#141715] whitespace-nowrap shrink-0 dark:text-[#edf2ef]"
           >
-            CraveLane
+            Savora
           </a>
 
           {/* Zone 2: 4 concise single-line text links */}
@@ -492,7 +492,7 @@ export function LandingPage({
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center">
           <div>
             <span className="font-display text-base font-semibold text-[#141715] dark:text-[#edf2ef]">
-              CraveLane
+              Savora
             </span>
             <p className="mt-0.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
               Food Delivery Marketplace &amp; Kitchen Operations
