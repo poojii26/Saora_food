@@ -6,7 +6,12 @@ import {
   Restaurant,
   User,
 } from '../types/delivery';
-import { saveDatabase, seedDatabase } from './deliveryStore';
+import {
+  HERO_BANNER_IMAGE,
+  RESTAURANT_IMAGES,
+  saveDatabase,
+  seedDatabase,
+} from './deliveryStore';
 import { getSupabaseClient } from './supabaseClient';
 
 interface AppUserRow {
@@ -102,17 +107,17 @@ function toUserRow(u: User): AppUserRow {
 function fromUserRow(r: AppUserRow): User {
   return {
     id: r.id,
-    user: r.login_id,
-    pw: r.pw_hash,
-    role: r.role,
-    name: r.name,
-    email: r.email,
-    phone: r.phone,
+    user: r.login_id || r.email || r.id,
+    pw: r.pw_hash || '',
+    role: r.role || 'CUSTOMER',
+    name: r.name || 'User',
+    email: r.email || '',
+    phone: r.phone || '',
     address: r.address ?? undefined,
-    active: r.active,
+    active: r.active ?? true,
     restaurantId: r.restaurant_id ?? undefined,
     lastLoginAt: r.last_login_at ?? undefined,
-    loginCount: r.login_count ?? 0,
+    loginCount: Number(r.login_count) || 0,
   };
 }
 
@@ -138,17 +143,18 @@ function fromRestaurantRow(r: RestaurantRow): Restaurant {
   return {
     id: r.id,
     ownerId: r.owner_id,
-    name: r.name,
-    cuisine: r.cuisine,
-    city: r.city,
-    area: r.area,
-    deliveryTimeMins: r.delivery_time_mins,
-    rating: Number(r.rating),
-    minOrder: r.min_order,
-    deliveryFee: r.delivery_fee,
-    isOpen: r.is_open,
-    bannerUrl: r.banner_url || '',
-    description: r.description,
+    name: r.name || 'Kitchen',
+    cuisine: r.cuisine || 'Local Kitchen',
+    city: r.city || 'Bengaluru',
+    area: r.area || 'Central',
+    deliveryTimeMins: Number(r.delivery_time_mins) || 30,
+    rating: Number(r.rating) || 4.5,
+    minOrder: Number(r.min_order) || 149,
+    deliveryFee: Number(r.delivery_fee) || 35,
+    isOpen: r.is_open ?? true,
+    bannerUrl:
+      r.banner_url || RESTAURANT_IMAGES[r.id] || HERO_BANNER_IMAGE,
+    description: r.description || 'Freshly prepared neighborhood kitchen.',
   };
 }
 
@@ -172,14 +178,14 @@ function fromMenuItemRow(r: MenuItemRow): MenuItem {
   return {
     id: r.id,
     restaurantId: r.restaurant_id,
-    name: r.name,
-    category: r.category,
-    description: r.description,
-    price: r.price,
-    isVeg: r.is_veg,
-    isAvailable: r.is_available,
-    prepTimeMins: r.prep_time_mins,
-    spiceLevel: r.spice_level,
+    name: r.name || 'Dish',
+    category: r.category || 'Mains',
+    description: r.description || '',
+    price: Number(r.price) || 199,
+    isVeg: r.is_veg ?? true,
+    isAvailable: r.is_available ?? true,
+    prepTimeMins: Number(r.prep_time_mins) || 15,
+    spiceLevel: r.spice_level || 'Mild',
     imageUrl: r.image_url ?? undefined,
   };
 }
@@ -209,20 +215,20 @@ function fromOrderRow(r: OrderRow): Order {
   return {
     id: r.id,
     customerId: r.customer_id,
-    customerName: r.customer_name,
-    customerPhone: r.customer_phone,
-    deliveryAddress: r.delivery_address,
+    customerName: r.customer_name || 'Customer',
+    customerPhone: r.customer_phone || '',
+    deliveryAddress: r.delivery_address || '',
     restaurantId: r.restaurant_id,
-    restaurantName: r.restaurant_name,
-    items: r.items,
-    subtotal: r.subtotal,
-    deliveryFee: r.delivery_fee,
-    tax: r.tax,
-    total: r.total,
-    paymentMethod: r.payment_method,
-    status: r.status,
+    restaurantName: r.restaurant_name || 'Kitchen',
+    items: Array.isArray(r.items) ? r.items : [],
+    subtotal: Number(r.subtotal) || 0,
+    deliveryFee: Number(r.delivery_fee) || 0,
+    tax: Number(r.tax) || 0,
+    total: Number(r.total) || 0,
+    paymentMethod: r.payment_method || 'UPI',
+    status: r.status || 'Placed',
     notes: r.notes ?? undefined,
-    placedAt: r.placed_at,
+    placedAt: r.placed_at || new Date().toISOString(),
   };
 }
 
@@ -293,20 +299,34 @@ export async function loadDeliveryDBFromSupabase(): Promise<DeliveryDB | null> {
       return null;
     }
 
+    const seeded = seedDatabase();
     const userRows = (usersRes.data || []) as AppUserRow[];
-    if (userRows.length === 0) {
-      const seeded = seedDatabase();
+    const restRows = (restRes.data || []) as RestaurantRow[];
+    const menuRows = (menuRes.data || []) as MenuItemRow[];
+
+    if (userRows.length === 0 || restRows.length === 0 || menuRows.length === 0) {
       await seedSupabaseDatabase(seeded);
-      saveDatabase(seeded);
-      return seeded;
     }
 
+    const users =
+      userRows.length > 0 ? userRows.map(fromUserRow) : seeded.users;
+    const restaurants =
+      restRows.length > 0 ? restRows.map(fromRestaurantRow) : seeded.restaurants;
+    const menuItems =
+      menuRows.length > 0 ? menuRows.map(fromMenuItemRow) : seeded.menuItems;
+
     const nextDb: DeliveryDB = {
-      users: userRows.map(fromUserRow),
-      restaurants: ((restRes.data || []) as RestaurantRow[]).map(fromRestaurantRow),
-      menuItems: ((menuRes.data || []) as MenuItemRow[]).map(fromMenuItemRow),
-      orders: ((ordersRes.data || []) as OrderRow[]).map(fromOrderRow),
-      log: (logRes.data || []) as AuditLogRow[],
+      users,
+      restaurants,
+      menuItems,
+      orders:
+        (ordersRes.data || []).length > 0
+          ? ((ordersRes.data || []) as OrderRow[]).map(fromOrderRow)
+          : seeded.orders,
+      log:
+        (logRes.data || []).length > 0
+          ? ((logRes.data || []) as AuditLogRow[])
+          : seeded.log,
     };
 
     saveDatabase(nextDb);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Component, type ReactNode, useEffect, useState } from 'react';
 import {
   CartItem,
   CustomerRegistrationInput,
@@ -60,7 +60,51 @@ interface ToastItem {
   isError: boolean;
 }
 
-export default function App() {
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class PortalErrorBoundary extends Component<
+  { children: ReactNode },
+  ErrorBoundaryState
+> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-screen items-center justify-center bg-[#f7f7f5] p-6 text-[#141715] dark:bg-[#0d1110] dark:text-[#edf2ef]">
+          <div className="max-w-md rounded-2xl border border-[#e2e6e1] bg-white p-6 text-center dark:border-[#25302c] dark:bg-[#141a18]">
+            <h1 className="font-display text-xl font-semibold">
+              Unable to render portal view
+            </h1>
+            <p className="mt-2 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+              Local cached data may be out of sync with your database schema.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.reload();
+              }}
+              className="mt-4 rounded-lg bg-[#0f6b4b] px-4 py-2 text-sm font-medium text-white dark:bg-[#34d399] dark:text-[#091510]"
+            >
+              Reset cache &amp; reload
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+function AppInner() {
   const [db, setDb] = useState<DeliveryDB>(() => loadDatabase());
   const [me, setMe] = useState<SessionUser | null>(() => {
     try {
@@ -461,5 +505,13 @@ export default function App() {
         onClose={() => setActiveOrderId(null)}
       />
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <PortalErrorBoundary>
+      <AppInner />
+    </PortalErrorBoundary>
   );
 }

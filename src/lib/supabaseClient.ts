@@ -24,7 +24,10 @@ async function resolveSupabaseConfig(): Promise<{
     const timer = setTimeout(() => controller.abort(), 2000);
     const res = await fetch('/api/config', { signal: controller.signal });
     clearTimeout(timer);
-    if (res.ok) {
+    if (
+      res.ok &&
+      res.headers.get('content-type')?.toLowerCase().includes('application/json')
+    ) {
       const data = (await res.json()) as {
         supabaseUrl?: string;
         supabaseAnonKey?: string;

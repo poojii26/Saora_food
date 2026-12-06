@@ -98,8 +98,8 @@ test('Restaurant owner registration, adding food listing, and order progression'
 
   const custAuth = authenticateUser(
     db,
-    'arjun.verma@gmail.com',
-    'Customer@123',
+    'rohan.mehta@gmail.com',
+    'Crave@2026',
     'CUSTOMER'
   );
   assert.ok(custAuth.user);
@@ -135,9 +135,10 @@ test('Restaurant owner registration, adding food listing, and order progression'
 test('Admin login and user access control', () => {
   let db = seedDatabase();
 
-  const adminAuth = authenticateUser(db, 'ABHINAV', 'abhinav123', 'ADMIN');
+  const adminAuth = authenticateUser(db, 'POOJITHA', 'poojitha123', 'ADMIN');
   assert.ok(adminAuth.user);
   assert.equal(adminAuth.user.role, 'ADMIN');
+  assert.equal(adminAuth.user.name, 'POOJITHA');
   db = adminAuth.db;
 
   const suspended = toggleUserStatus(db, adminAuth.user, 'U-C2');
@@ -147,7 +148,7 @@ test('Admin login and user access control', () => {
   const blockedLogin = authenticateUser(
     db,
     'priya.nair@gmail.com',
-    'Customer@123',
+    'Crave@2026',
     'CUSTOMER'
   );
   assert.ok(blockedLogin.error);

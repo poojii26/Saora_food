@@ -22,7 +22,7 @@ import {
   validateOwnerRegistration,
 } from './validation';
 
-export const STORAGE_KEY = 'cravelane_delivery_v1';
+export const STORAGE_KEY = 'cravelane_delivery_v2';
 export const SESSION_KEY = 'cl_me';
 export const THEME_KEY = 'cl_theme';
 
@@ -37,9 +37,9 @@ export const RESTAURANT_IMAGES: Record<string, string> = {
 };
 
 export const DEMO_CREDENTIALS: Record<Role, { user: string; pw: string }> = {
-  CUSTOMER: { user: 'arjun.verma@gmail.com', pw: 'Customer@123' },
-  OWNER: { user: 'owner.spice@cravelane.in', pw: 'Owner@123' },
-  ADMIN: { user: 'ABHINAV', pw: 'abhinav123' },
+  CUSTOMER: { user: 'rohan.mehta@gmail.com', pw: 'Crave@2026' },
+  OWNER: { user: 'kitchen.spice@cravelane.in', pw: 'Kitchen@2026' },
+  ADMIN: { user: 'POOJITHA', pw: 'poojitha123' },
 };
 
 export function hashPassword(password: string): string {
@@ -69,11 +69,11 @@ export function seedDatabase(): DeliveryDB {
   const users: User[] = [
     {
       id: 'U-ADM',
-      user: 'ABHINAV',
-      pw: hashPassword('abhinav123'),
+      user: 'POOJITHA',
+      pw: hashPassword('poojitha123'),
       role: 'ADMIN',
-      name: 'Abhinav (Platform Admin)',
-      email: 'admin@cravelane.in',
+      name: 'POOJITHA',
+      email: 'poojitha@cravelane.in',
       phone: '+91 98450 00001',
       active: true,
       lastLoginAt: now,
@@ -81,11 +81,11 @@ export function seedDatabase(): DeliveryDB {
     },
     {
       id: 'U-O1',
-      user: 'owner.spice@cravelane.in',
-      pw: hashPassword('Owner@123'),
+      user: 'kitchen.spice@cravelane.in',
+      pw: hashPassword('Kitchen@2026'),
       role: 'OWNER',
       name: 'Raghavendra Rao',
-      email: 'owner.spice@cravelane.in',
+      email: 'kitchen.spice@cravelane.in',
       phone: '+91 98451 11223',
       active: true,
       restaurantId: 'REST-101',
@@ -95,7 +95,7 @@ export function seedDatabase(): DeliveryDB {
     {
       id: 'U-O2',
       user: 'owner.crust@cravelane.in',
-      pw: hashPassword('Owner@123'),
+      pw: hashPassword('Kitchen@2026'),
       role: 'OWNER',
       name: 'Meera D’Souza',
       email: 'owner.crust@cravelane.in',
@@ -108,7 +108,7 @@ export function seedDatabase(): DeliveryDB {
     {
       id: 'U-O3',
       user: 'owner.tokyo@cravelane.in',
-      pw: hashPassword('Owner@123'),
+      pw: hashPassword('Kitchen@2026'),
       role: 'OWNER',
       name: 'Kenji Takahashi',
       email: 'owner.tokyo@cravelane.in',
@@ -121,7 +121,7 @@ export function seedDatabase(): DeliveryDB {
     {
       id: 'U-O4',
       user: 'owner.harvest@cravelane.in',
-      pw: hashPassword('Owner@123'),
+      pw: hashPassword('Kitchen@2026'),
       role: 'OWNER',
       name: 'Kavya Hegde',
       email: 'owner.harvest@cravelane.in',
@@ -133,11 +133,11 @@ export function seedDatabase(): DeliveryDB {
     },
     {
       id: 'U-C1',
-      user: 'arjun.verma@gmail.com',
-      pw: hashPassword('Customer@123'),
+      user: 'rohan.mehta@gmail.com',
+      pw: hashPassword('Crave@2026'),
       role: 'CUSTOMER',
-      name: 'Arjun Verma',
-      email: 'arjun.verma@gmail.com',
+      name: 'Rohan Mehta',
+      email: 'rohan.mehta@gmail.com',
       phone: '+91 98801 44556',
       address: '42, 12th Main Rd, HAL 2nd Stage, Indiranagar, Bengaluru 560008',
       active: true,
@@ -147,7 +147,7 @@ export function seedDatabase(): DeliveryDB {
     {
       id: 'U-C2',
       user: 'priya.nair@gmail.com',
-      pw: hashPassword('Customer@123'),
+      pw: hashPassword('Crave@2026'),
       role: 'CUSTOMER',
       name: 'Priya Nair',
       email: 'priya.nair@gmail.com',
@@ -419,7 +419,7 @@ export function seedDatabase(): DeliveryDB {
     {
       id: 'ORD-9001',
       customerId: 'U-C1',
-      customerName: 'Arjun Verma',
+      customerName: 'Rohan Mehta',
       customerPhone: '+91 98801 44556',
       deliveryAddress: '42, 12th Main Rd, HAL 2nd Stage, Indiranagar, Bengaluru 560008',
       restaurantId: 'REST-101',
@@ -460,7 +460,7 @@ export function seedDatabase(): DeliveryDB {
     {
       id: 'ORD-9003',
       customerId: 'U-C1',
-      customerName: 'Arjun Verma',
+      customerName: 'Rohan Mehta',
       customerPhone: '+91 98801 44556',
       deliveryAddress: '42, 12th Main Rd, HAL 2nd Stage, Indiranagar, Bengaluru 560008',
       restaurantId: 'REST-103',
@@ -483,7 +483,7 @@ export function seedDatabase(): DeliveryDB {
       id: 'LOG-1001',
       ts: isoTimestampOffset(145),
       role: 'CUSTOMER',
-      who: 'Arjun Verma',
+      who: 'Rohan Mehta',
       act: 'ORDER_PLACED',
       det: 'Placed order ORD-9001 at Spice Atelier (₹639).',
     },
@@ -509,23 +509,34 @@ export function seedDatabase(): DeliveryDB {
 }
 
 export function loadDatabase(): DeliveryDB {
+  const seeded = seedDatabase();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as DeliveryDB;
+      const parsed = JSON.parse(raw) as Partial<DeliveryDB>;
       if (
         Array.isArray(parsed.users) &&
         Array.isArray(parsed.restaurants) &&
         Array.isArray(parsed.menuItems) &&
         Array.isArray(parsed.orders)
       ) {
-        return parsed;
+        const hydrated: DeliveryDB = {
+          users: parsed.users.length > 0 ? parsed.users : seeded.users,
+          restaurants:
+            parsed.restaurants.length > 0
+              ? parsed.restaurants
+              : seeded.restaurants,
+          menuItems:
+            parsed.menuItems.length > 0 ? parsed.menuItems : seeded.menuItems,
+          orders: parsed.orders,
+          log: Array.isArray(parsed.log) ? parsed.log : seeded.log,
+        };
+        return hydrated;
       }
     }
   } catch {
     // Fallback to clean seed
   }
-  const seeded = seedDatabase();
   saveDatabase(seeded);
   return seeded;
 }

@@ -27,7 +27,7 @@ import {
   SpiceLevel,
   SupabaseLoginEvent,
 } from '../types/delivery';
-import { formatInr } from '../lib/deliveryStore';
+import { HERO_BANNER_IMAGE, formatInr } from '../lib/deliveryStore';
 
 interface PortalShellProps {
   db: DeliveryDB;
@@ -412,9 +412,12 @@ export function PortalShell({
                       }`}
                     >
                       <img
-                        src={rest.bannerUrl}
+                        src={rest.bannerUrl || HERO_BANNER_IMAGE}
                         alt={rest.name}
                         referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          e.currentTarget.src = HERO_BANNER_IMAGE;
+                        }}
                         className="h-14 w-16 rounded-lg object-cover shrink-0 bg-[#e8ece8]"
                       />
                       <div className="min-w-0">
@@ -777,6 +780,17 @@ export function PortalShell({
         )}
 
         {/* ================= RESTAURANT OWNER PORTAL ================= */}
+        {me.role === 'OWNER' && !ownerRestaurant && (
+          <div className="rounded-xl border border-[#e2e6e1] bg-white p-8 text-center dark:border-[#25302c] dark:bg-[#141a18]">
+            <h2 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+              No kitchen linked to this owner account
+            </h2>
+            <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+              Sign out and register a new kitchen partner account, or restore baseline data from Admin.
+            </p>
+          </div>
+        )}
+
         {me.role === 'OWNER' && activeTab === 'home' && ownerRestaurant && (
           <div className="grid gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
