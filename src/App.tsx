@@ -77,12 +77,12 @@ class PortalErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#f7f7f5] p-6 text-[#141715] dark:bg-[#0d1110] dark:text-[#edf2ef]">
-          <div className="max-w-md rounded-2xl border border-[#e2e6e1] bg-white p-6 text-center dark:border-[#25302c] dark:bg-[#141a18]">
-            <h1 className="font-display text-xl font-semibold">
+        <div className="flex min-h-screen items-center justify-center bg-[#FAF8F4] p-6 text-[#18261B] dark:bg-[#0D1510] dark:text-[#F4F5EF]">
+          <div className="max-w-md rounded-2xl border border-[#E3DED3] bg-white p-6 text-center dark:border-[#263B2D] dark:bg-[#142119]">
+            <h1 className="font-display text-xl font-bold">
               Unable to render portal view
             </h1>
-            <p className="mt-2 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+            <p className="mt-2 text-sm text-[#4F6253] dark:text-[#A7B8AA]">
               Local cached data may be out of sync with your database schema.
             </p>
             <button
@@ -92,7 +92,7 @@ class PortalErrorBoundary extends Component<
                 sessionStorage.clear();
                 window.location.reload();
               }}
-              className="mt-4 rounded-lg bg-[#0f6b4b] px-4 py-2 text-sm font-medium text-white dark:bg-[#34d399] dark:text-[#091510]"
+              className="mt-4 rounded-xl bg-[#C2410C] px-4 py-2 text-sm font-semibold text-white hover:bg-[#9A3412] dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
             >
               Reset cache &amp; reload
             </button>
@@ -443,10 +443,10 @@ function AppInner() {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`rounded-lg px-4 py-2.5 text-sm font-medium shadow-lg ${
+            className={`rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg ${
               t.isError
-                ? 'bg-[#a62619] text-white dark:bg-[#ff948a] dark:text-[#0d1110]'
-                : 'bg-[#141715] text-white dark:bg-[#edf2ef] dark:text-[#0d1110]'
+                ? 'bg-[#B91C1C] text-white dark:bg-[#FCA5A5] dark:text-[#0D1510]'
+                : 'bg-[#1E6B3A] text-white dark:bg-[#4ADE80] dark:text-[#0D1510]'
             }`}
           >
             {t.message}

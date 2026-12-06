@@ -75,9 +75,14 @@ const NAV: Record<Role, Array<[string, string]>> = {
 };
 
 function StatusLabel({ status }: { status: string }) {
-  if (status === 'Delivered' || status === 'Active' || status === 'Open' || status === 'Available') {
+  if (
+    status === 'Delivered' ||
+    status === 'Active' ||
+    status === 'Open' ||
+    status === 'Available'
+  ) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0a7a45] dark:text-[#4ade80]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E6B3A] dark:text-[#4ADE80]">
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
         {status}
       </span>
@@ -85,7 +90,7 @@ function StatusLabel({ status }: { status: string }) {
   }
   if (status === 'Preparing') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9a5b00] dark:text-[#f5bd5c]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C2410C] dark:text-[#FB923C]">
         <ChefHat className="h-3.5 w-3.5 shrink-0" />
         {status}
       </span>
@@ -93,7 +98,7 @@ function StatusLabel({ status }: { status: string }) {
   }
   if (status === 'Out for Delivery') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f6b4b] dark:text-[#34d399]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E6B3A] dark:text-[#4ADE80]">
         <Truck className="h-3.5 w-3.5 shrink-0" />
         {status}
       </span>
@@ -101,14 +106,14 @@ function StatusLabel({ status }: { status: string }) {
   }
   if (status === 'Placed') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9a5b00] dark:text-[#f5bd5c]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C2410C] dark:text-[#FB923C]">
         <Clock className="h-3.5 w-3.5 shrink-0" />
         {status}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#a62619] dark:text-[#ff948a]">
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">
       <XCircle className="h-3.5 w-3.5 shrink-0" />
       {status}
     </span>
@@ -117,11 +122,11 @@ function StatusLabel({ status }: { status: string }) {
 
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-xl border border-[#e2e6e1] bg-white px-5 py-4 dark:border-[#25302c] dark:bg-[#141a18]">
-      <div className="text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+    <div className="rounded-2xl border border-[#E3DED3] bg-white px-5 py-4 dark:border-[#263B2D] dark:bg-[#142119]">
+      <div className="text-xs font-medium text-[#617364] dark:text-[#A7B8AA]">
         {label}
       </div>
-      <div className="font-display font-mono-tabular mt-1 text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+      <div className="font-display font-mono-tabular mt-1 text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
         {value}
       </div>
     </div>
@@ -180,7 +185,6 @@ export function PortalShell({
   const navItems = NAV[me.role] || [];
   const activeTab = navItems.some(([k]) => k === tab) ? tab : 'home';
 
-  // Customer helpers
   const activeRestaurant =
     db.restaurants.find((r) => r.id === selectedRestId) || db.restaurants[0];
   const restaurantDishes = db.menuItems.filter(
@@ -197,7 +201,6 @@ export function PortalShell({
     if (!item || !item.isAvailable) return;
 
     setCart((prev) => {
-      // Keep cart scoped to one kitchen at a time
       const differentRest =
         prev.length > 0 && prev[0].restaurantId !== item.restaurantId;
       const base = differentRest ? [] : prev;
@@ -302,15 +305,15 @@ export function PortalShell({
     .reduce((sum, o) => sum + o.total, 0);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#FAF8F4] text-[#18261B] dark:bg-[#0D1510] dark:text-[#F4F5EF]">
       {/* Portal Top Bar */}
-      <header className="no-print sticky top-0 z-20 border-b border-[#e2e6e1] bg-white/90 backdrop-blur-md dark:border-[#25302c] dark:bg-[#111715]/90">
+      <header className="no-print sticky top-0 z-20 border-b border-[#E3DED3] bg-[#FAF8F4]/90 backdrop-blur-md dark:border-[#263B2D] dark:bg-[#0D1510]/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3.5">
           <div className="flex items-center gap-3 shrink-0">
-            <span className="font-display text-lg font-semibold tracking-tight text-[#141715] whitespace-nowrap dark:text-[#edf2ef]">
+            <span className="font-display text-lg font-extrabold tracking-tight text-[#18261B] whitespace-nowrap dark:text-[#F4F5EF]">
               Savora
             </span>
-            <span className="text-xs font-medium text-[#4e5953] whitespace-nowrap dark:text-[#9eb0a6]">
+            <span className="text-xs font-medium text-[#617364] whitespace-nowrap dark:text-[#A7B8AA]">
               ·{' '}
               {me.role === 'CUSTOMER'
                 ? 'Customer'
@@ -329,10 +332,10 @@ export function PortalShell({
                 key={key}
                 type="button"
                 onClick={() => onChangeTab(key)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   activeTab === key
-                    ? 'bg-[#0f6b4b] text-white dark:bg-[#34d399] dark:text-[#091510]'
-                    : 'text-[#4e5953] hover:bg-[#eef1ee] hover:text-[#141715] dark:text-[#9eb0a6] dark:hover:bg-[#1e2824] dark:hover:text-[#edf2ef]'
+                    ? 'bg-[#C2410C] text-white dark:bg-[#F97316] dark:text-[#0D1510]'
+                    : 'text-[#4F6253] hover:bg-[#ECF4EE] hover:text-[#18261B] dark:text-[#A7B8AA] dark:hover:bg-[#192A20] dark:hover:text-[#F4F5EF]'
                 }`}
               >
                 {label}
@@ -341,21 +344,21 @@ export function PortalShell({
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden max-w-[140px] truncate text-xs font-medium text-[#4e5953] sm:inline dark:text-[#9eb0a6]">
+            <span className="hidden max-w-[140px] truncate text-xs font-semibold text-[#4F6253] sm:inline dark:text-[#A7B8AA]">
               {me.name}
             </span>
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label="Toggle color theme"
-              className="rounded-lg border border-[#d6ddd8] p-2 text-[#4e5953] transition-colors hover:text-[#141715] dark:border-[#283530] dark:text-[#9eb0a6] dark:hover:text-[#edf2ef]"
+              className="rounded-lg border border-[#E3DED3] bg-white p-2 text-[#4F6253] transition-colors hover:text-[#18261B] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#A7B8AA] dark:hover:text-[#F4F5EF]"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={onLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6ddd8] px-3 py-1.5 text-xs font-medium text-[#141715] transition-colors hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530] dark:text-[#edf2ef] dark:hover:bg-[#1e2824]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E3DED3] bg-white px-3 py-1.5 text-xs font-semibold text-[#18261B] transition-colors hover:bg-[#ECF4EE] whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#F4F5EF] dark:hover:bg-[#192A20]"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign out
@@ -364,16 +367,16 @@ export function PortalShell({
         </div>
 
         {/* Mobile Nav Strip */}
-        <div className="flex gap-1 overflow-x-auto border-t border-[#e2e6e1] px-4 py-2 md:hidden dark:border-[#25302c]">
+        <div className="flex gap-1 overflow-x-auto border-t border-[#E3DED3] px-4 py-2 md:hidden dark:border-[#263B2D]">
           {navItems.map(([key, label]) => (
             <button
               key={key}
               type="button"
               onClick={() => onChangeTab(key)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${
                 activeTab === key
-                  ? 'bg-[#0f6b4b] text-white dark:bg-[#34d399] dark:text-[#091510]'
-                  : 'text-[#4e5953] dark:text-[#9eb0a6]'
+                  ? 'bg-[#C2410C] text-white dark:bg-[#F97316] dark:text-[#0D1510]'
+                  : 'text-[#617364] dark:text-[#A7B8AA]'
               }`}
             >
               {label}
@@ -388,10 +391,10 @@ export function PortalShell({
           <div className="grid items-start gap-8 lg:grid-cols-12">
             <div className="grid gap-6 lg:col-span-8">
               <div>
-                <h1 className="font-display text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+                <h1 className="font-display text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                   Order from local kitchens
                 </h1>
-                <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+                <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
                   Choose a restaurant, build your cart, and track delivery in real time.
                 </p>
               </div>
@@ -405,10 +408,10 @@ export function PortalShell({
                       key={rest.id}
                       type="button"
                       onClick={() => setSelectedRestId(rest.id)}
-                      className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
+                      className={`flex items-center gap-3 rounded-2xl border p-3 text-left transition-colors ${
                         selected
-                          ? 'border-[#0f6b4b] bg-[#f2f8f5] dark:border-[#34d399] dark:bg-[#13241d]'
-                          : 'border-[#e2e6e1] bg-white hover:border-[#b9c5be] dark:border-[#25302c] dark:bg-[#141a18]'
+                          ? 'border-[#C2410C] bg-[#FFF7ED] dark:border-[#F97316] dark:bg-[#1D2418]'
+                          : 'border-[#E3DED3] bg-white hover:border-[#C6DBC9] dark:border-[#263B2D] dark:bg-[#142119]'
                       }`}
                     >
                       <img
@@ -418,23 +421,23 @@ export function PortalShell({
                         onError={(e) => {
                           e.currentTarget.src = HERO_BANNER_IMAGE;
                         }}
-                        className="h-14 w-16 rounded-lg object-cover shrink-0 bg-[#e8ece8]"
+                        className="h-14 w-16 rounded-xl object-cover shrink-0 bg-[#EAE5DB]"
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="truncate font-display text-sm font-semibold text-[#141715] dark:text-[#edf2ef]">
+                          <span className="truncate font-display text-sm font-bold text-[#18261B] dark:text-[#F4F5EF]">
                             {rest.name}
                           </span>
                           {!rest.isOpen && (
-                            <span className="text-xs font-medium text-[#a62619] dark:text-[#ff948a]">
+                            <span className="text-xs font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">
                               Closed
                             </span>
                           )}
                         </div>
-                        <div className="truncate text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                        <div className="truncate text-xs text-[#617364] dark:text-[#A7B8AA]">
                           {rest.cuisine} · {rest.area}
                         </div>
-                        <div className="font-mono-tabular mt-0.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                        <div className="font-mono-tabular mt-0.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
                           {rest.deliveryTimeMins} min · Min {formatInr(rest.minOrder)}
                         </div>
                       </div>
@@ -444,12 +447,12 @@ export function PortalShell({
               </div>
 
               {/* Dish Filter Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2e6e1] pb-4 dark:border-[#25302c]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E3DED3] pb-4 dark:border-[#263B2D]">
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+                  <h2 className="font-display text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
                     {activeRestaurant?.name} Menu
                   </h2>
-                  <p className="text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                  <p className="text-xs text-[#617364] dark:text-[#A7B8AA]">
                     {activeRestaurant?.description}
                   </p>
                 </div>
@@ -460,15 +463,15 @@ export function PortalShell({
                     value={dishSearch}
                     onChange={(e) => setDishSearch(e.target.value)}
                     placeholder="Filter dishes"
-                    className="rounded-lg border border-[#d6ddd8] bg-white px-3 py-1.5 text-xs text-[#141715] dark:border-[#283530] dark:bg-[#141a18] dark:text-[#edf2ef]"
+                    className="rounded-xl border border-[#E3DED3] bg-white px-3 py-1.5 text-xs text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#F4F5EF]"
                   />
                   <button
                     type="button"
                     onClick={() => setVegFilter((v) => !v)}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 ${
+                    className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${
                       vegFilter
-                        ? 'border-[#0f6b4b] bg-[#0f6b4b] text-white dark:border-[#34d399] dark:bg-[#34d399] dark:text-[#091510]'
-                        : 'border-[#d6ddd8] bg-white text-[#141715] dark:border-[#283530] dark:bg-[#141a18] dark:text-[#edf2ef]'
+                        ? 'border-[#1E6B3A] bg-[#1E6B3A] text-white dark:border-[#4ADE80] dark:bg-[#4ADE80] dark:text-[#0D1510]'
+                        : 'border-[#E3DED3] bg-white text-[#18261B] hover:bg-[#ECF4EE] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#F4F5EF]'
                     }`}
                   >
                     <Leaf className="h-3.5 w-3.5" />
@@ -484,11 +487,17 @@ export function PortalShell({
                   return (
                     <div
                       key={dish.id}
-                      className="flex items-start justify-between gap-4 rounded-xl border border-[#e2e6e1] bg-white p-4 dark:border-[#25302c] dark:bg-[#141a18]"
+                      className="flex items-start justify-between gap-4 rounded-2xl border border-[#E3DED3] bg-white p-4 dark:border-[#263B2D] dark:bg-[#142119]"
                     >
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-                          <span className="font-semibold text-[#0f6b4b] dark:text-[#34d399]">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#617364] dark:text-[#A7B8AA]">
+                          <span
+                            className={`font-semibold ${
+                              dish.isVeg
+                                ? 'text-[#1E6B3A] dark:text-[#4ADE80]'
+                                : 'text-[#C2410C] dark:text-[#FB923C]'
+                            }`}
+                          >
                             {dish.isVeg ? 'Veg' : 'Non-Veg'}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -498,41 +507,41 @@ export function PortalShell({
                           <span aria-hidden="true">·</span>
                           <span>{dish.prepTimeMins} min</span>
                         </div>
-                        <h3 className="mt-1 text-base font-semibold text-[#141715] dark:text-[#edf2ef]">
+                        <h3 className="mt-1 text-base font-bold text-[#18261B] dark:text-[#F4F5EF]">
                           {dish.name}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#4e5953] dark:text-[#9eb0a6]">
+                        <p className="mt-1 text-xs leading-relaxed text-[#617364] dark:text-[#A7B8AA]">
                           {dish.description}
                         </p>
                       </div>
 
                       <div className="flex flex-col items-end gap-2 shrink-0">
-                        <span className="font-mono-tabular text-sm font-semibold text-[#141715] dark:text-[#edf2ef]">
+                        <span className="font-mono-tabular text-sm font-bold text-[#18261B] dark:text-[#F4F5EF]">
                           {formatInr(dish.price)}
                         </span>
 
                         {!dish.isAvailable || !activeRestaurant?.isOpen ? (
-                          <span className="text-xs font-medium text-[#a62619] dark:text-[#ff948a]">
+                          <span className="text-xs font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">
                             Unavailable
                           </span>
                         ) : inCart ? (
-                          <div className="inline-flex items-center gap-2 rounded-lg border border-[#0f6b4b] px-2 py-1 dark:border-[#34d399]">
+                          <div className="inline-flex items-center gap-2 rounded-lg border border-[#C2410C] px-2 py-1 dark:border-[#F97316]">
                             <button
                               type="button"
                               aria-label={`Decrease ${dish.name}`}
                               onClick={() => updateCartQty(dish.id, -1)}
-                              className="p-0.5 text-[#0f6b4b] dark:text-[#34d399]"
+                              className="p-0.5 text-[#C2410C] dark:text-[#FB923C]"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <span className="font-mono-tabular min-w-[16px] text-center text-xs font-semibold">
+                            <span className="font-mono-tabular min-w-[16px] text-center text-xs font-bold">
                               {inCart.qty}
                             </span>
                             <button
                               type="button"
                               aria-label={`Increase ${dish.name}`}
                               onClick={() => updateCartQty(dish.id, 1)}
-                              className="p-0.5 text-[#0f6b4b] dark:text-[#34d399]"
+                              className="p-0.5 text-[#C2410C] dark:text-[#FB923C]"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -541,7 +550,7 @@ export function PortalShell({
                           <button
                             type="button"
                             onClick={() => addToCart(dish.id)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#0f6b4b] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#0b543b] whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510]"
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#C2410C] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             Add
@@ -558,41 +567,41 @@ export function PortalShell({
             <aside className="lg:sticky lg:top-20 lg:col-span-4">
               <form
                 onSubmit={handleCheckout}
-                className="rounded-2xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]"
+                className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]"
               >
-                <div className="flex items-center justify-between border-b border-[#e2e6e1] pb-3 dark:border-[#25302c]">
+                <div className="flex items-center justify-between border-b border-[#EAE5DB] pb-3 dark:border-[#263B2D]">
                   <div className="flex items-center gap-2">
-                    <ShoppingBag className="h-4 w-4 text-[#0f6b4b] dark:text-[#34d399]" />
-                    <h2 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+                    <ShoppingBag className="h-4 w-4 text-[#C2410C] dark:text-[#FB923C]" />
+                    <h2 className="font-display text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
                       Your order bag
                     </h2>
                   </div>
-                  <span className="font-mono-tabular text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                  <span className="font-mono-tabular text-xs text-[#617364] dark:text-[#A7B8AA]">
                     {cart.reduce((s, c) => s + c.qty, 0)} items
                   </span>
                 </div>
 
                 {cart.length === 0 ? (
-                  <p className="py-8 text-center text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                  <p className="py-8 text-center text-xs text-[#617364] dark:text-[#A7B8AA]">
                     Add dishes from a kitchen menu to begin checkout.
                   </p>
                 ) : (
                   <>
-                    <p className="mt-3 text-xs font-medium text-[#0f6b4b] dark:text-[#34d399]">
+                    <p className="mt-3 text-xs font-semibold text-[#1E6B3A] dark:text-[#4ADE80]">
                       Ordering from {cartRestaurant?.name}
                     </p>
 
-                    <div className="mt-3 grid gap-2.5 border-b border-[#e2e6e1] pb-4 dark:border-[#25302c]">
+                    <div className="mt-3 grid gap-2.5 border-b border-[#EAE5DB] pb-4 dark:border-[#263B2D]">
                       {cart.map((item) => (
                         <div
                           key={item.menuItemId}
                           className="flex items-center justify-between gap-2 text-xs"
                         >
                           <div className="min-w-0">
-                            <div className="truncate font-medium text-[#141715] dark:text-[#edf2ef]">
+                            <div className="truncate font-semibold text-[#18261B] dark:text-[#F4F5EF]">
                               {item.name}
                             </div>
-                            <div className="font-mono-tabular text-[#4e5953] dark:text-[#9eb0a6]">
+                            <div className="font-mono-tabular text-[#617364] dark:text-[#A7B8AA]">
                               {formatInr(item.price)} each
                             </div>
                           </div>
@@ -600,17 +609,17 @@ export function PortalShell({
                             <button
                               type="button"
                               onClick={() => updateCartQty(item.menuItemId, -1)}
-                              className="rounded border border-[#d6ddd8] p-1 dark:border-[#283530]"
+                              className="rounded border border-[#E3DED3] p-1 hover:bg-[#ECF4EE] dark:border-[#263B2D]"
                             >
                               <Minus className="h-3 w-3" />
                             </button>
-                            <span className="font-mono-tabular w-4 text-center font-medium">
+                            <span className="font-mono-tabular w-4 text-center font-semibold">
                               {item.qty}
                             </span>
                             <button
                               type="button"
                               onClick={() => updateCartQty(item.menuItemId, 1)}
-                              className="rounded border border-[#d6ddd8] p-1 dark:border-[#283530]"
+                              className="rounded border border-[#E3DED3] p-1 hover:bg-[#ECF4EE] dark:border-[#263B2D]"
                             >
                               <Plus className="h-3 w-3" />
                             </button>
@@ -621,7 +630,7 @@ export function PortalShell({
 
                     <div className="mt-4 grid gap-3">
                       <div>
-                        <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                        <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                           Delivery address
                         </label>
                         <textarea
@@ -630,12 +639,12 @@ export function PortalShell({
                           value={deliveryAddress}
                           onChange={(e) => setDeliveryAddress(e.target.value)}
                           placeholder="Street, apartment, landmark"
-                          className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-xs text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                          className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-xs text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                         />
                       </div>
 
                       <div>
-                        <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                        <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                           Payment method
                         </label>
                         <select
@@ -643,7 +652,7 @@ export function PortalShell({
                           onChange={(e) =>
                             setPaymentMethod(e.target.value as PaymentMethod)
                           }
-                          className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-xs text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                          className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-xs text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                         >
                           <option value="UPI">UPI</option>
                           <option value="Card">Credit / Debit Card</option>
@@ -652,7 +661,7 @@ export function PortalShell({
                       </div>
 
                       <div>
-                        <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                        <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                           Kitchen or rider notes (optional)
                         </label>
                         <input
@@ -660,27 +669,27 @@ export function PortalShell({
                           value={orderNotes}
                           onChange={(e) => setOrderNotes(e.target.value)}
                           placeholder="e.g. Ring bell twice"
-                          className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-xs text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                          className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-xs text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                         />
                       </div>
                     </div>
 
-                    <div className="mt-4 grid gap-1.5 border-t border-[#e2e6e1] pt-3 text-xs dark:border-[#25302c]">
-                      <div className="flex justify-between text-[#4e5953] dark:text-[#9eb0a6]">
+                    <div className="mt-4 grid gap-1.5 border-t border-[#EAE5DB] pt-3 text-xs dark:border-[#263B2D]">
+                      <div className="flex justify-between text-[#617364] dark:text-[#A7B8AA]">
                         <span>Subtotal</span>
                         <span className="font-mono-tabular">{formatInr(cartSubtotal)}</span>
                       </div>
-                      <div className="flex justify-between text-[#4e5953] dark:text-[#9eb0a6]">
+                      <div className="flex justify-between text-[#617364] dark:text-[#A7B8AA]">
                         <span>Delivery fee</span>
                         <span className="font-mono-tabular">
                           {formatInr(cartDeliveryFee)}
                         </span>
                       </div>
-                      <div className="flex justify-between text-[#4e5953] dark:text-[#9eb0a6]">
+                      <div className="flex justify-between text-[#617364] dark:text-[#A7B8AA]">
                         <span>GST (5%)</span>
                         <span className="font-mono-tabular">{formatInr(cartTax)}</span>
                       </div>
-                      <div className="mt-1 flex justify-between border-t border-[#e2e6e1] pt-2 text-sm font-semibold text-[#141715] dark:border-[#25302c] dark:text-[#edf2ef]">
+                      <div className="mt-1 flex justify-between border-t border-[#EAE5DB] pt-2 text-sm font-bold text-[#18261B] dark:border-[#263B2D] dark:text-[#F4F5EF]">
                         <span>Total</span>
                         <span className="font-mono-tabular">{formatInr(cartTotal)}</span>
                       </div>
@@ -688,7 +697,7 @@ export function PortalShell({
 
                     <button
                       type="submit"
-                      className="mt-4 w-full rounded-lg bg-[#0f6b4b] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0b543b] dark:bg-[#34d399] dark:text-[#091510]"
+                      className="mt-4 w-full rounded-xl bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
                     >
                       Place order · {formatInr(cartTotal)}
                     </button>
@@ -702,23 +711,23 @@ export function PortalShell({
         {me.role === 'CUSTOMER' && activeTab === 'orders' && (
           <div className="grid gap-6">
             <div>
-              <h1 className="font-display text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+              <h1 className="font-display text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                 Your orders
               </h1>
-              <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+              <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
                 Track kitchen preparation, rider dispatch, and download receipts.
               </p>
             </div>
 
             {myOrders.length === 0 ? (
-              <div className="rounded-xl border border-[#e2e6e1] bg-white p-8 text-center dark:border-[#25302c] dark:bg-[#141a18]">
-                <p className="text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+              <div className="rounded-2xl border border-[#E3DED3] bg-white p-8 text-center dark:border-[#263B2D] dark:bg-[#142119]">
+                <p className="text-sm text-[#617364] dark:text-[#A7B8AA]">
                   You have not placed any orders yet.
                 </p>
                 <button
                   type="button"
                   onClick={() => onChangeTab('home')}
-                  className="mt-4 rounded-lg bg-[#0f6b4b] px-4 py-2 text-xs font-medium text-white dark:bg-[#34d399] dark:text-[#091510]"
+                  className="mt-4 rounded-xl bg-[#C2410C] px-4 py-2 text-xs font-semibold text-white dark:bg-[#F97316] dark:text-[#0D1510]"
                 >
                   Browse kitchens
                 </button>
@@ -728,32 +737,32 @@ export function PortalShell({
                 {myOrders.map((order) => (
                   <div
                     key={order.id}
-                    className="rounded-xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]"
+                    className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-3">
-                          <span className="font-mono-tabular text-xs font-semibold text-[#4e5953] dark:text-[#9eb0a6]">
+                          <span className="font-mono-tabular text-xs font-semibold text-[#617364] dark:text-[#A7B8AA]">
                             {order.id}
                           </span>
                           <StatusLabel status={order.status} />
                         </div>
-                        <h3 className="font-display mt-1 text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+                        <h3 className="font-display mt-1 text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
                           {order.restaurantName}
                         </h3>
-                        <p className="mt-0.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                        <p className="mt-0.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
                           {new Date(order.placedAt).toLocaleString()} · {order.paymentMethod}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <span className="font-mono-tabular text-base font-semibold text-[#141715] dark:text-[#edf2ef]">
+                        <span className="font-mono-tabular text-base font-bold text-[#18261B] dark:text-[#F4F5EF]">
                           {formatInr(order.total)}
                         </span>
                         <button
                           type="button"
                           onClick={() => onShowOrder(order)}
-                          className="rounded-lg border border-[#d6ddd8] px-3 py-1.5 text-xs font-medium text-[#141715] hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530] dark:text-[#edf2ef] dark:hover:bg-[#1e2824]"
+                          className="rounded-lg border border-[#E3DED3] px-3 py-1.5 text-xs font-semibold text-[#18261B] hover:bg-[#ECF4EE] whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:text-[#F4F5EF] dark:hover:bg-[#192A20]"
                         >
                           Receipt
                         </button>
@@ -761,7 +770,7 @@ export function PortalShell({
                           <button
                             type="button"
                             onClick={() => onUpdateOrderStatus(order.id, 'Cancelled')}
-                            className="rounded-lg border border-[#f5c2bd] px-3 py-1.5 text-xs font-medium text-[#a62619] hover:bg-[#fde8e6] whitespace-nowrap shrink-0 dark:border-[#5b231e] dark:text-[#ff948a]"
+                            className="rounded-lg border border-[#FECACA] px-3 py-1.5 text-xs font-semibold text-[#B91C1C] hover:bg-[#FEF2F2] whitespace-nowrap shrink-0 dark:border-[#5B231E] dark:text-[#FCA5A5]"
                           >
                             Cancel
                           </button>
@@ -769,7 +778,7 @@ export function PortalShell({
                       </div>
                     </div>
 
-                    <div className="mt-3 border-t border-[#e2e6e1] pt-3 text-xs text-[#4e5953] dark:border-[#25302c] dark:text-[#9eb0a6]">
+                    <div className="mt-3 border-t border-[#EAE5DB] pt-3 text-xs text-[#617364] dark:border-[#263B2D] dark:text-[#A7B8AA]">
                       {order.items.map((i) => `${i.qty} × ${i.name}`).join(' · ')}
                     </div>
                   </div>
@@ -781,11 +790,11 @@ export function PortalShell({
 
         {/* ================= RESTAURANT OWNER PORTAL ================= */}
         {me.role === 'OWNER' && !ownerRestaurant && (
-          <div className="rounded-xl border border-[#e2e6e1] bg-white p-8 text-center dark:border-[#25302c] dark:bg-[#141a18]">
-            <h2 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+          <div className="rounded-2xl border border-[#E3DED3] bg-white p-8 text-center dark:border-[#263B2D] dark:bg-[#142119]">
+            <h2 className="font-display text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
               No kitchen linked to this owner account
             </h2>
-            <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+            <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
               Sign out and register a new kitchen partner account, or restore baseline data from Admin.
             </p>
           </div>
@@ -795,10 +804,10 @@ export function PortalShell({
           <div className="grid gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                <p className="text-xs font-semibold text-[#1E6B3A] dark:text-[#4ADE80]">
                   {ownerRestaurant.cuisine} · {ownerRestaurant.area}
                 </p>
-                <h1 className="font-display text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+                <h1 className="font-display text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                   {ownerRestaurant.name}
                 </h1>
               </div>
@@ -809,18 +818,20 @@ export function PortalShell({
                   onClick={() =>
                     onToggleRestaurant(ownerRestaurant.id, !ownerRestaurant.isOpen)
                   }
-                  className={`rounded-lg px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 ${
+                  className={`rounded-xl px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 ${
                     ownerRestaurant.isOpen
-                      ? 'bg-[#0f6b4b] text-white dark:bg-[#34d399] dark:text-[#091510]'
-                      : 'bg-[#a62619] text-white'
+                      ? 'bg-[#1E6B3A] text-white dark:bg-[#4ADE80] dark:text-[#0D1510]'
+                      : 'bg-[#B91C1C] text-white'
                   }`}
                 >
-                  {ownerRestaurant.isOpen ? 'Kitchen Open (Click to Close)' : 'Kitchen Closed (Click to Open)'}
+                  {ownerRestaurant.isOpen
+                    ? 'Kitchen Open (Click to Close)'
+                    : 'Kitchen Closed (Click to Open)'}
                 </button>
                 <button
                   type="button"
                   onClick={() => onChangeTab('listings')}
-                  className="rounded-lg border border-[#d6ddd8] bg-white px-4 py-2 text-xs font-medium text-[#141715] hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530] dark:bg-[#141a18] dark:text-[#edf2ef]"
+                  className="rounded-xl bg-[#C2410C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510]"
                 >
                   + Add food listing
                 </button>
@@ -844,29 +855,29 @@ export function PortalShell({
               <StatCard label="Kitchen revenue" value={formatInr(ownerRevenue)} />
             </div>
 
-            <div className="rounded-2xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]">
+            <div className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]">
               <div className="flex items-center justify-between pb-3">
-                <h2 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+                <h2 className="font-display text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
                   Recent orders for {ownerRestaurant.name}
                 </h2>
                 <button
                   type="button"
                   onClick={() => onChangeTab('orders')}
-                  className="text-xs font-medium text-[#0f6b4b] hover:underline dark:text-[#34d399]"
+                  className="text-xs font-semibold text-[#C2410C] hover:underline dark:text-[#FB923C]"
                 >
                   Manage queue
                 </button>
               </div>
 
               {ownerOrders.length === 0 ? (
-                <p className="py-6 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+                <p className="py-6 text-sm text-[#617364] dark:text-[#A7B8AA]">
                   No orders received yet.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#e2e6e1] text-[#4e5953] dark:border-[#25302c] dark:text-[#9eb0a6]">
+                      <tr className="border-b border-[#EAE5DB] text-[#617364] dark:border-[#263B2D] dark:text-[#A7B8AA]">
                         <th className="pb-2.5 font-medium">Order</th>
                         <th className="pb-2.5 font-medium">Customer</th>
                         <th className="pb-2.5 font-medium">Items</th>
@@ -874,15 +885,15 @@ export function PortalShell({
                         <th className="pb-2.5 font-medium">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#eef1ee] dark:divide-[#1f2925]">
+                    <tbody className="divide-y divide-[#F3EFE7] dark:divide-[#192A20]">
                       {ownerOrders.slice(0, 6).map((o) => (
                         <tr key={o.id}>
-                          <td className="font-mono-tabular py-3 font-medium">{o.id}</td>
+                          <td className="font-mono-tabular py-3 font-semibold">{o.id}</td>
                           <td className="py-3">{o.customerName}</td>
-                          <td className="py-3 text-[#4e5953] dark:text-[#9eb0a6]">
+                          <td className="py-3 text-[#617364] dark:text-[#A7B8AA]">
                             {o.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}
                           </td>
-                          <td className="font-mono-tabular py-3 font-medium">
+                          <td className="font-mono-tabular py-3 font-semibold">
                             {formatInr(o.total)}
                           </td>
                           <td className="py-3">
@@ -902,19 +913,19 @@ export function PortalShell({
           <div className="grid items-start gap-8 lg:grid-cols-12">
             <form
               onSubmit={handleAddDishSubmit}
-              className="grid gap-4 rounded-2xl border border-[#e2e6e1] bg-white p-6 lg:col-span-5 dark:border-[#25302c] dark:bg-[#141a18]"
+              className="grid gap-4 rounded-2xl border border-[#E3DED3] bg-white p-6 lg:col-span-5 dark:border-[#263B2D] dark:bg-[#142119]"
             >
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+                <h2 className="font-display text-xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                   Add food listing
                 </h2>
-                <p className="mt-1 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                <p className="mt-1 text-xs text-[#617364] dark:text-[#A7B8AA]">
                   Publish a new dish directly to {ownerRestaurant.name}.
                 </p>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                   Dish name
                 </label>
                 <input
@@ -923,13 +934,13 @@ export function PortalShell({
                   value={dishName}
                   onChange={(e) => setDishName(e.target.value)}
                   placeholder="e.g. Hyderabadi Chicken Biryani"
-                  className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                  className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                  <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                     Category
                   </label>
                   <input
@@ -938,11 +949,11 @@ export function PortalShell({
                     value={dishCategory}
                     onChange={(e) => setDishCategory(e.target.value)}
                     placeholder="Mains, Starters, Pizza"
-                    className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                    className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                  <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                     Price (₹)
                   </label>
                   <input
@@ -952,14 +963,14 @@ export function PortalShell({
                     required
                     value={dishPrice}
                     onChange={(e) => setDishPrice(e.target.value)}
-                    className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                    className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                  <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                     Prep (min)
                   </label>
                   <input
@@ -969,17 +980,17 @@ export function PortalShell({
                     required
                     value={dishPrepTime}
                     onChange={(e) => setDishPrepTime(e.target.value)}
-                    className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                    className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                  <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                     Spice
                   </label>
                   <select
                     value={dishSpice}
                     onChange={(e) => setDishSpice(e.target.value as SpiceLevel)}
-                    className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                    className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                   >
                     <option value="None">None</option>
                     <option value="Mild">Mild</option>
@@ -988,13 +999,13 @@ export function PortalShell({
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                  <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                     Dietary
                   </label>
                   <select
                     value={dishVeg ? 'veg' : 'nonveg'}
                     onChange={(e) => setDishVeg(e.target.value === 'veg')}
-                    className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                    className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                   >
                     <option value="veg">Veg</option>
                     <option value="nonveg">Non-Veg</option>
@@ -1003,7 +1014,7 @@ export function PortalShell({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+                <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                   Description
                 </label>
                 <textarea
@@ -1012,13 +1023,13 @@ export function PortalShell({
                   value={dishDesc}
                   onChange={(e) => setDishDesc(e.target.value)}
                   placeholder="Describe ingredients, cooking method, and accompaniments"
-                  className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                  className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#0f6b4b] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0b543b] dark:bg-[#34d399] dark:text-[#091510]"
+                className="w-full rounded-xl bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
               >
                 Publish dish to menu
               </button>
@@ -1026,7 +1037,7 @@ export function PortalShell({
 
             <div className="grid gap-4 lg:col-span-7">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+                <h2 className="font-display text-xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                   Current menu ({ownerMenuItems.length})
                 </h2>
               </div>
@@ -1034,11 +1045,17 @@ export function PortalShell({
               {ownerMenuItems.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-start justify-between gap-4 rounded-xl border border-[#e2e6e1] bg-white p-4 dark:border-[#25302c] dark:bg-[#141a18]"
+                  className="flex items-start justify-between gap-4 rounded-2xl border border-[#E3DED3] bg-white p-4 dark:border-[#263B2D] dark:bg-[#142119]"
                 >
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-                      <span className="font-semibold text-[#0f6b4b] dark:text-[#34d399]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#617364] dark:text-[#A7B8AA]">
+                      <span
+                        className={`font-semibold ${
+                          item.isVeg
+                            ? 'text-[#1E6B3A] dark:text-[#4ADE80]'
+                            : 'text-[#C2410C] dark:text-[#FB923C]'
+                        }`}
+                      >
                         {item.isVeg ? 'Veg' : 'Non-Veg'}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -1048,23 +1065,23 @@ export function PortalShell({
                       <span aria-hidden="true">·</span>
                       <StatusLabel status={item.isAvailable ? 'Available' : 'Sold out'} />
                     </div>
-                    <h3 className="mt-1 text-base font-semibold text-[#141715] dark:text-[#edf2ef]">
+                    <h3 className="mt-1 text-base font-bold text-[#18261B] dark:text-[#F4F5EF]">
                       {item.name}
                     </h3>
-                    <p className="mt-1 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                    <p className="mt-1 text-xs text-[#617364] dark:text-[#A7B8AA]">
                       {item.description}
                     </p>
                   </div>
 
                   <div className="flex flex-col items-end gap-2 shrink-0">
-                    <span className="font-mono-tabular text-sm font-semibold text-[#141715] dark:text-[#edf2ef]">
+                    <span className="font-mono-tabular text-sm font-bold text-[#18261B] dark:text-[#F4F5EF]">
                       {formatInr(item.price)}
                     </span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => onToggleMenuItem(item.id)}
-                        className="rounded-lg border border-[#d6ddd8] px-2.5 py-1 text-xs font-medium text-[#141715] hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530] dark:text-[#edf2ef]"
+                        className="rounded-lg border border-[#E3DED3] px-2.5 py-1 text-xs font-semibold text-[#18261B] hover:bg-[#ECF4EE] whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:text-[#F4F5EF] dark:hover:bg-[#192A20]"
                       >
                         {item.isAvailable ? 'Mark sold out' : 'Mark available'}
                       </button>
@@ -1072,7 +1089,7 @@ export function PortalShell({
                         type="button"
                         aria-label={`Delete ${item.name}`}
                         onClick={() => onDeleteMenuItem(item.id)}
-                        className="rounded-lg border border-[#f5c2bd] p-1.5 text-[#a62619] hover:bg-[#fde8e6] dark:border-[#5b231e] dark:text-[#ff948a]"
+                        className="rounded-lg border border-[#FECACA] p-1.5 text-[#B91C1C] hover:bg-[#FEF2F2] dark:border-[#5B231E] dark:text-[#FCA5A5]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1087,10 +1104,10 @@ export function PortalShell({
         {me.role === 'OWNER' && activeTab === 'orders' && ownerRestaurant && (
           <div className="grid gap-5">
             <div>
-              <h1 className="font-display text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+              <h1 className="font-display text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                 Incoming kitchen orders
               </h1>
-              <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+              <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
                 Advance orders from preparation through delivery handoff.
               </p>
             </div>
@@ -1098,7 +1115,7 @@ export function PortalShell({
             {ownerOrders.map((order) => (
               <div
                 key={order.id}
-                className="rounded-xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]"
+                className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
@@ -1108,23 +1125,23 @@ export function PortalShell({
                       </span>
                       <StatusLabel status={order.status} />
                     </div>
-                    <h3 className="mt-1 text-base font-semibold text-[#141715] dark:text-[#edf2ef]">
+                    <h3 className="mt-1 text-base font-bold text-[#18261B] dark:text-[#F4F5EF]">
                       {order.customerName} · {order.customerPhone}
                     </h3>
-                    <p className="mt-0.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                    <p className="mt-0.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
                       Deliver to: {order.deliveryAddress}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono-tabular mr-2 text-sm font-semibold">
+                    <span className="font-mono-tabular mr-2 text-sm font-bold">
                       {formatInr(order.total)}
                     </span>
                     {order.status === 'Placed' && (
                       <button
                         type="button"
                         onClick={() => onUpdateOrderStatus(order.id, 'Preparing')}
-                        className="rounded-lg bg-[#0f6b4b] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510]"
+                        className="rounded-lg bg-[#C2410C] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510]"
                       >
                         Start preparing
                       </button>
@@ -1135,7 +1152,7 @@ export function PortalShell({
                         onClick={() =>
                           onUpdateOrderStatus(order.id, 'Out for Delivery')
                         }
-                        className="rounded-lg bg-[#0f6b4b] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510]"
+                        className="rounded-lg bg-[#1E6B3A] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 dark:bg-[#4ADE80] dark:text-[#0D1510]"
                       >
                         Dispatch rider
                       </button>
@@ -1144,7 +1161,7 @@ export function PortalShell({
                       <button
                         type="button"
                         onClick={() => onUpdateOrderStatus(order.id, 'Delivered')}
-                        className="rounded-lg bg-[#0f6b4b] px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510]"
+                        className="rounded-lg bg-[#1E6B3A] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0 dark:bg-[#4ADE80] dark:text-[#0D1510]"
                       >
                         Mark delivered
                       </button>
@@ -1152,14 +1169,14 @@ export function PortalShell({
                     <button
                       type="button"
                       onClick={() => onShowOrder(order)}
-                      className="rounded-lg border border-[#d6ddd8] px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 dark:border-[#283530]"
+                      className="rounded-lg border border-[#E3DED3] px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-[#ECF4EE] dark:border-[#263B2D]"
                     >
                       Receipt
                     </button>
                   </div>
                 </div>
 
-                <div className="mt-3 border-t border-[#e2e6e1] pt-3 text-xs text-[#4e5953] dark:border-[#25302c] dark:text-[#9eb0a6]">
+                <div className="mt-3 border-t border-[#EAE5DB] pt-3 text-xs text-[#617364] dark:border-[#263B2D] dark:text-[#A7B8AA]">
                   {order.items.map((i) => `${i.qty} × ${i.name}`).join(' · ')}
                   {order.notes ? ` — Note: ${order.notes}` : ''}
                 </div>
@@ -1172,10 +1189,10 @@ export function PortalShell({
         {me.role === 'ADMIN' && activeTab === 'home' && (
           <div className="grid gap-6">
             <div>
-              <h1 className="font-display text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+              <h1 className="font-display text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                 Platform operations overview
               </h1>
-              <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+              <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
                 Monitor registered user logins, restaurant partners, and order volume.
               </p>
             </div>
@@ -1190,14 +1207,14 @@ export function PortalShell({
               />
             </div>
 
-            <div className="rounded-2xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]">
-              <h2 className="font-display mb-4 text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+            <div className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]">
+              <h2 className="font-display mb-4 text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
                 All platform orders
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#e2e6e1] text-[#4e5953] dark:border-[#25302c] dark:text-[#9eb0a6]">
+                    <tr className="border-b border-[#EAE5DB] text-[#617364] dark:border-[#263B2D] dark:text-[#A7B8AA]">
                       <th className="pb-2.5 font-medium">Order</th>
                       <th className="pb-2.5 font-medium">Customer</th>
                       <th className="pb-2.5 font-medium">Restaurant</th>
@@ -1206,13 +1223,13 @@ export function PortalShell({
                       <th className="pb-2.5 text-right font-medium">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#eef1ee] dark:divide-[#1f2925]">
+                  <tbody className="divide-y divide-[#F3EFE7] dark:divide-[#192A20]">
                     {db.orders.map((o) => (
                       <tr key={o.id}>
-                        <td className="font-mono-tabular py-3 font-medium">{o.id}</td>
+                        <td className="font-mono-tabular py-3 font-semibold">{o.id}</td>
                         <td className="py-3">{o.customerName}</td>
                         <td className="py-3">{o.restaurantName}</td>
-                        <td className="font-mono-tabular py-3 font-medium">
+                        <td className="font-mono-tabular py-3 font-semibold">
                           {formatInr(o.total)}
                         </td>
                         <td className="py-3">
@@ -1222,7 +1239,7 @@ export function PortalShell({
                           <button
                             type="button"
                             onClick={() => onShowOrder(o)}
-                            className="text-xs font-medium text-[#0f6b4b] hover:underline dark:text-[#34d399]"
+                            className="text-xs font-semibold text-[#C2410C] hover:underline dark:text-[#FB923C]"
                           >
                             View receipt
                           </button>
@@ -1240,10 +1257,10 @@ export function PortalShell({
           <div className="grid gap-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h1 className="font-display text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+                <h1 className="font-display text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                   User logins &amp; account access
                 </h1>
-                <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+                <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
                   Access customer, restaurant owner, and admin accounts stored in the database.
                 </p>
               </div>
@@ -1254,17 +1271,17 @@ export function PortalShell({
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
                   placeholder="Search user, email, phone"
-                  className="rounded-lg border border-[#d6ddd8] bg-white px-3 py-1.5 text-xs text-[#141715] dark:border-[#283530] dark:bg-[#141a18] dark:text-[#edf2ef]"
+                  className="rounded-xl border border-[#E3DED3] bg-white px-3 py-1.5 text-xs text-[#18261B] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#F4F5EF]"
                 />
                 {(['ALL', 'CUSTOMER', 'OWNER', 'ADMIN'] as const).map((r) => (
                   <button
                     key={r}
                     type="button"
                     onClick={() => setRoleFilter(r)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${
                       roleFilter === r
-                        ? 'bg-[#0f6b4b] text-white dark:bg-[#34d399] dark:text-[#091510]'
-                        : 'border border-[#d6ddd8] bg-white text-[#4e5953] dark:border-[#283530] dark:bg-[#141a18] dark:text-[#9eb0a6]'
+                        ? 'bg-[#C2410C] text-white dark:bg-[#F97316] dark:text-[#0D1510]'
+                        : 'border border-[#E3DED3] bg-white text-[#617364] hover:bg-[#ECF4EE] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#A7B8AA]'
                     }`}
                   >
                     {r === 'ALL' ? 'All roles' : r}
@@ -1273,11 +1290,11 @@ export function PortalShell({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]">
+            <div className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#e2e6e1] text-[#4e5953] dark:border-[#25302c] dark:text-[#9eb0a6]">
+                    <tr className="border-b border-[#EAE5DB] text-[#617364] dark:border-[#263B2D] dark:text-[#A7B8AA]">
                       <th className="pb-2.5 font-medium">User</th>
                       <th className="pb-2.5 font-medium">Login ID / Email</th>
                       <th className="pb-2.5 font-medium">Phone</th>
@@ -1288,17 +1305,17 @@ export function PortalShell({
                       <th className="pb-2.5 text-right font-medium">Control</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#eef1ee] dark:divide-[#1f2925]">
+                  <tbody className="divide-y divide-[#F3EFE7] dark:divide-[#192A20]">
                     {filteredUsers.map((u) => {
                       const rest = u.restaurantId
                         ? db.restaurants.find((r) => r.id === u.restaurantId)
                         : null;
                       return (
                         <tr key={u.id}>
-                          <td className="py-3 font-medium text-[#141715] dark:text-[#edf2ef]">
+                          <td className="py-3 font-semibold text-[#18261B] dark:text-[#F4F5EF]">
                             <div>{u.name}</div>
                             {rest && (
-                              <div className="text-[11px] text-[#4e5953] dark:text-[#9eb0a6]">
+                              <div className="text-[11px] font-normal text-[#617364] dark:text-[#A7B8AA]">
                                 Kitchen: {rest.name}
                               </div>
                             )}
@@ -1306,15 +1323,15 @@ export function PortalShell({
                           <td className="py-3">
                             <div>{u.user}</div>
                             {u.email !== u.user && (
-                              <div className="text-[11px] text-[#4e5953] dark:text-[#9eb0a6]">
+                              <div className="text-[11px] text-[#617364] dark:text-[#A7B8AA]">
                                 {u.email}
                               </div>
                             )}
                           </td>
                           <td className="font-mono-tabular py-3">{u.phone}</td>
-                          <td className="py-3 font-medium">{u.role}</td>
+                          <td className="py-3 font-semibold">{u.role}</td>
                           <td className="font-mono-tabular py-3">{u.loginCount}</td>
-                          <td className="py-3 text-[#4e5953] dark:text-[#9eb0a6]">
+                          <td className="py-3 text-[#617364] dark:text-[#A7B8AA]">
                             {u.lastLoginAt
                               ? new Date(u.lastLoginAt).toLocaleString()
                               : 'Never'}
@@ -1327,12 +1344,12 @@ export function PortalShell({
                               <button
                                 type="button"
                                 onClick={() => onToggleUser(u.id)}
-                                className="rounded-lg border border-[#d6ddd8] px-2.5 py-1 text-xs font-medium hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530] dark:hover:bg-[#1e2824]"
+                                className="rounded-lg border border-[#E3DED3] px-2.5 py-1 text-xs font-semibold hover:bg-[#ECF4EE] whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:hover:bg-[#192A20]"
                               >
                                 {u.active ? 'Suspend' : 'Activate'}
                               </button>
                             ) : (
-                              <span className="text-[#4e5953] dark:text-[#9eb0a6]">
+                              <span className="text-[#617364] dark:text-[#A7B8AA]">
                                 Current
                               </span>
                             )}
@@ -1346,20 +1363,20 @@ export function PortalShell({
             </div>
 
             {/* Supabase Auth Login Events Feed */}
-            <div className="rounded-2xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]">
+            <div className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]">
               <div className="flex items-center justify-between pb-3">
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+                  <h2 className="font-display text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
                     Supabase authentication login events
                   </h2>
-                  <p className="text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                  <p className="text-xs text-[#617364] dark:text-[#A7B8AA]">
                     Live rows from `public.login_events` when Supabase Auth is active.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onRefreshSupabaseEvents}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6ddd8] px-3 py-1.5 text-xs font-medium hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E3DED3] px-3 py-1.5 text-xs font-semibold hover:bg-[#ECF4EE] whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:hover:bg-[#192A20]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   Refresh
@@ -1367,21 +1384,21 @@ export function PortalShell({
               </div>
 
               {supabaseEvents.length === 0 ? (
-                <p className="py-4 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                <p className="py-4 text-xs text-[#617364] dark:text-[#A7B8AA]">
                   No remote Supabase Auth login events returned for the current session. Local portal login counts above remain fully tracked.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#e2e6e1] text-[#4e5953] dark:border-[#25302c] dark:text-[#9eb0a6]">
+                      <tr className="border-b border-[#EAE5DB] text-[#617364] dark:border-[#263B2D] dark:text-[#A7B8AA]">
                         <th className="pb-2 font-medium">Email</th>
                         <th className="pb-2 font-medium">Role</th>
                         <th className="pb-2 font-medium">Time</th>
                         <th className="pb-2 font-medium">Client</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#eef1ee] dark:divide-[#1f2925]">
+                    <tbody className="divide-y divide-[#F3EFE7] dark:divide-[#192A20]">
                       {supabaseEvents.map((ev) => (
                         <tr key={ev.id}>
                           <td className="py-2.5">{ev.email}</td>
@@ -1389,7 +1406,7 @@ export function PortalShell({
                           <td className="py-2.5">
                             {new Date(ev.logged_in_at).toLocaleString()}
                           </td>
-                          <td className="max-w-xs truncate py-2.5 text-[#4e5953] dark:text-[#9eb0a6]">
+                          <td className="max-w-xs truncate py-2.5 text-[#617364] dark:text-[#A7B8AA]">
                             {ev.user_agent}
                           </td>
                         </tr>
@@ -1405,10 +1422,10 @@ export function PortalShell({
         {me.role === 'ADMIN' && activeTab === 'restaurants' && (
           <div className="grid gap-6">
             <div>
-              <h1 className="font-display text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+              <h1 className="font-display text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                 Restaurants &amp; food listings
               </h1>
-              <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+              <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
                 Inspect all partner kitchens, active status, and dish counts.
               </p>
             </div>
@@ -1422,27 +1439,27 @@ export function PortalShell({
                 return (
                   <div
                     key={rest.id}
-                    className="rounded-xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]"
+                    className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+                        <h3 className="font-display text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
                           {rest.name}
                         </h3>
-                        <p className="text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                        <p className="text-xs text-[#617364] dark:text-[#A7B8AA]">
                           {rest.cuisine} · {rest.area} · Owner: {owner?.name || 'Unknown'}
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => onToggleRestaurant(rest.id, !rest.isOpen)}
-                        className="rounded-lg border border-[#d6ddd8] px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 dark:border-[#283530]"
+                        className="rounded-lg border border-[#E3DED3] px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-[#ECF4EE] dark:border-[#263B2D] dark:hover:bg-[#192A20]"
                       >
                         {rest.isOpen ? 'Close kitchen' : 'Open kitchen'}
                       </button>
                     </div>
 
-                    <div className="mt-3 flex items-center gap-3 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                    <div className="mt-3 flex items-center gap-3 text-xs text-[#617364] dark:text-[#A7B8AA]">
                       <StatusLabel status={rest.isOpen ? 'Open' : 'Closed'} />
                       <span aria-hidden="true">·</span>
                       <span className="font-mono-tabular">{dishes.length} dishes</span>
@@ -1462,41 +1479,41 @@ export function PortalShell({
           <div className="grid gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="font-display text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+                <h1 className="font-display text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                   System audit log
                 </h1>
-                <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+                <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
                   Chronological record of logins, registrations, menu changes, and orders.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onResetDemo}
-                className="rounded-lg border border-[#d6ddd8] bg-white px-4 py-2 text-xs font-medium text-[#141715] hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530] dark:bg-[#141a18] dark:text-[#edf2ef]"
+                className="rounded-xl border border-[#E3DED3] bg-white px-4 py-2 text-xs font-semibold text-[#18261B] hover:bg-[#ECF4EE] whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#F4F5EF]"
               >
                 Reset baseline data
               </button>
             </div>
 
-            <div className="rounded-2xl border border-[#e2e6e1] bg-white p-5 dark:border-[#25302c] dark:bg-[#141a18]">
-              <div className="divide-y divide-[#eef1ee] dark:divide-[#1f2925]">
+            <div className="rounded-2xl border border-[#E3DED3] bg-white p-5 dark:border-[#263B2D] dark:bg-[#142119]">
+              <div className="divide-y divide-[#F3EFE7] dark:divide-[#192A20]">
                 {db.log.map((entry) => (
                   <div
                     key={entry.id}
                     className="flex flex-wrap items-center justify-between gap-2 py-3 text-xs"
                   >
                     <div>
-                      <span className="font-mono-tabular font-semibold text-[#0f6b4b] dark:text-[#34d399]">
+                      <span className="font-mono-tabular font-bold text-[#1E6B3A] dark:text-[#4ADE80]">
                         {entry.act}
                       </span>{' '}
-                      <span className="font-medium text-[#141715] dark:text-[#edf2ef]">
+                      <span className="font-semibold text-[#18261B] dark:text-[#F4F5EF]">
                         {entry.who}
                       </span>{' '}
-                      <span className="text-[#4e5953] dark:text-[#9eb0a6]">
+                      <span className="text-[#617364] dark:text-[#A7B8AA]">
                         ({entry.role}) — {entry.det}
                       </span>
                     </div>
-                    <span className="font-mono-tabular text-[#4e5953] dark:text-[#9eb0a6]">
+                    <span className="font-mono-tabular text-[#617364] dark:text-[#A7B8AA]">
                       {new Date(entry.ts).toLocaleString()}
                     </span>
                   </div>

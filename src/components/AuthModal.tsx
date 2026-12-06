@@ -88,7 +88,7 @@ export function AuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060a08]/65 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1510]/70 p-4 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -97,13 +97,13 @@ export function AuthModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#d6ddd8] bg-white p-6 shadow-xl dark:border-[#283530] dark:bg-[#141a18]"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E3DED3] bg-white p-6 shadow-2xl dark:border-[#263B2D] dark:bg-[#142119]"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
               id="auth-modal-title"
-              className="font-display text-xl font-semibold text-[#141715] dark:text-[#edf2ef]"
+              className="font-display text-xl font-bold text-[#18261B] dark:text-[#F4F5EF]"
             >
               {role === 'CUSTOMER'
                 ? 'Customer ordering access'
@@ -111,7 +111,7 @@ export function AuthModal({
                   ? 'Restaurant owner portal'
                   : 'Platform admin access'}
             </h2>
-            <p className="mt-1 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+            <p className="mt-1 text-xs text-[#4F6253] dark:text-[#A7B8AA]">
               Select your portal role to sign in or register an account.
             </p>
           </div>
@@ -119,22 +119,22 @@ export function AuthModal({
             type="button"
             onClick={onClose}
             aria-label="Close sign in dialog"
-            className="rounded-lg p-1.5 text-[#4e5953] transition-colors hover:bg-[#eef1ee] dark:text-[#9eb0a6] dark:hover:bg-[#1e2824]"
+            className="rounded-lg p-1.5 text-[#4F6253] transition-colors hover:bg-[#ECF4EE] dark:text-[#A7B8AA] dark:hover:bg-[#192A20]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-1 rounded-lg bg-[#eef1ee] p-1 dark:bg-[#18211e]">
+        <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-[#F3EFE7] p-1 dark:bg-[#0D1510]">
           {ROLES.map((r) => (
             <button
               key={r.role}
               type="button"
               onClick={() => handleRoleChange(r.role)}
-              className={`rounded-md py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`rounded-lg py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 role === r.role
-                  ? 'bg-white text-[#141715] shadow-xs dark:bg-[#0f6b4b] dark:text-white'
-                  : 'text-[#4e5953] hover:text-[#141715] dark:text-[#9eb0a6] dark:hover:text-[#edf2ef]'
+                  ? 'bg-white text-[#18261B] shadow-xs dark:bg-[#1E6B3A] dark:text-white'
+                  : 'text-[#4F6253] hover:text-[#18261B] dark:text-[#A7B8AA] dark:hover:text-[#F4F5EF]'
               }`}
             >
               {r.label}
@@ -143,17 +143,17 @@ export function AuthModal({
         </div>
 
         {role !== 'ADMIN' && (
-          <div className="mt-3 grid grid-cols-2 gap-1 rounded-lg border border-[#e2e6e1] p-1 dark:border-[#25302c]">
+          <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl border border-[#E3DED3] p-1 dark:border-[#263B2D]">
             <button
               type="button"
               onClick={() => {
                 setMode('login');
                 setError(null);
               }}
-              className={`rounded-md py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`rounded-lg py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 mode === 'login'
-                  ? 'bg-[#0f6b4b] text-white dark:bg-[#34d399] dark:text-[#091510]'
-                  : 'text-[#4e5953] hover:text-[#141715] dark:text-[#9eb0a6] dark:hover:text-[#edf2ef]'
+                  ? 'bg-[#C2410C] text-white dark:bg-[#F97316] dark:text-[#0D1510]'
+                  : 'text-[#4F6253] hover:text-[#18261B] dark:text-[#A7B8AA] dark:hover:text-[#F4F5EF]'
               }`}
             >
               Sign in
@@ -164,10 +164,10 @@ export function AuthModal({
                 setMode('register');
                 setError(null);
               }}
-              className={`rounded-md py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`rounded-lg py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 mode === 'register'
-                  ? 'bg-[#0f6b4b] text-white dark:bg-[#34d399] dark:text-[#091510]'
-                  : 'text-[#4e5953] hover:text-[#141715] dark:text-[#9eb0a6] dark:hover:text-[#edf2ef]'
+                  ? 'bg-[#C2410C] text-white dark:bg-[#F97316] dark:text-[#0D1510]'
+                  : 'text-[#4F6253] hover:text-[#18261B] dark:text-[#A7B8AA] dark:hover:text-[#F4F5EF]'
               }`}
             >
               Create account
@@ -191,7 +191,7 @@ export function AuthModal({
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg bg-[#fde8e6] px-3 py-2 text-xs font-medium text-[#a62619] dark:bg-[#3a1613] dark:text-[#ff948a]"
+                className="flex items-start gap-2 rounded-lg bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#B91C1C] dark:bg-[#3A1613] dark:text-[#FCA5A5]"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
@@ -201,7 +201,7 @@ export function AuthModal({
             <div>
               <label
                 htmlFor="login-identifier"
-                className="mb-1.5 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]"
+                className="mb-1.5 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]"
               >
                 {role === 'ADMIN' ? 'Admin ID or email' : 'Email address'}
               </label>
@@ -213,14 +213,14 @@ export function AuthModal({
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 placeholder={DEMO_CREDENTIALS[role].user}
-                className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+                className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="login-password"
-                className="mb-1.5 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]"
+                className="mb-1.5 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]"
               >
                 Password
               </label>
@@ -231,13 +231,13 @@ export function AuthModal({
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+                className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#0f6b4b] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0b543b] dark:bg-[#34d399] dark:text-[#091510] dark:hover:bg-[#4ade80]"
+              className="w-full rounded-lg bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
             >
               Sign in as {role === 'OWNER' ? 'restaurant owner' : role.toLowerCase()}
             </button>
@@ -245,12 +245,12 @@ export function AuthModal({
             <button
               type="button"
               onClick={fillDemo}
-              className="w-full rounded-lg border border-[#d6ddd8] px-4 py-2 text-sm font-medium text-[#141715] transition-colors hover:bg-[#f7f7f5] dark:border-[#283530] dark:text-[#edf2ef] dark:hover:bg-[#18211e]"
+              className="w-full rounded-lg border border-[#E3DED3] px-4 py-2 text-sm font-medium text-[#18261B] transition-colors hover:bg-[#ECF4EE] dark:border-[#263B2D] dark:text-[#F4F5EF] dark:hover:bg-[#192A20]"
             >
               Fill demo {role === 'OWNER' ? 'owner' : role.toLowerCase()} credentials
             </button>
 
-            <p className="text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+            <p className="text-xs text-[#617364] dark:text-[#A7B8AA]">
               All accounts, food listings, and orders synchronize with your Savora Supabase database.
             </p>
           </form>

@@ -22,7 +22,7 @@ export function OrderReceiptModal({ order, onClose }: OrderReceiptModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060a08]/65 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1510]/70 p-4 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -31,20 +31,20 @@ export function OrderReceiptModal({ order, onClose }: OrderReceiptModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="receipt-title"
-        className="w-full max-w-lg rounded-2xl border border-[#d6ddd8] bg-white p-6 shadow-xl dark:border-[#283530] dark:bg-[#141a18]"
+        className="w-full max-w-lg rounded-2xl border border-[#E3DED3] bg-white p-6 shadow-2xl dark:border-[#263B2D] dark:bg-[#142119]"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#e2e6e1] pb-4 dark:border-[#25302c]">
+        <div className="flex items-start justify-between gap-4 border-b border-[#EAE5DB] pb-4 dark:border-[#263B2D]">
           <div>
-            <p className="text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+            <p className="text-xs font-medium text-[#617364] dark:text-[#A7B8AA]">
               Order Receipt · {order.id}
             </p>
             <h2
               id="receipt-title"
-              className="font-display mt-0.5 text-xl font-semibold text-[#141715] dark:text-[#edf2ef]"
+              className="font-display mt-0.5 text-xl font-bold text-[#18261B] dark:text-[#F4F5EF]"
             >
               {order.restaurantName}
             </h2>
-            <p className="mt-1 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+            <p className="mt-1 text-xs text-[#617364] dark:text-[#A7B8AA]">
               Placed {new Date(order.placedAt).toLocaleString()} · Status: {order.status}
             </p>
           </div>
@@ -52,57 +52,57 @@ export function OrderReceiptModal({ order, onClose }: OrderReceiptModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close order receipt"
-            className="rounded-lg p-1.5 text-[#4e5953] transition-colors hover:bg-[#eef1ee] dark:text-[#9eb0a6] dark:hover:bg-[#1e2824]"
+            className="rounded-lg p-1.5 text-[#617364] transition-colors hover:bg-[#ECF4EE] dark:text-[#A7B8AA] dark:hover:bg-[#192A20]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="mt-4 grid gap-3 text-sm">
-          <div className="flex items-start gap-2.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0f6b4b] dark:text-[#34d399]" />
+          <div className="flex items-start gap-2.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1E6B3A] dark:text-[#4ADE80]" />
             <div>
-              <span className="font-medium text-[#141715] dark:text-[#edf2ef]">
+              <span className="font-semibold text-[#18261B] dark:text-[#F4F5EF]">
                 {order.customerName}
               </span>{' '}
               ({order.customerPhone}) — {order.deliveryAddress}
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-            <CreditCard className="h-4 w-4 shrink-0 text-[#0f6b4b] dark:text-[#34d399]" />
+          <div className="flex items-center gap-2.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
+            <CreditCard className="h-4 w-4 shrink-0 text-[#C2410C] dark:text-[#FB923C]" />
             <span>Paid via {order.paymentMethod}</span>
           </div>
 
           {order.notes && (
-            <p className="rounded-lg bg-[#f7f7f5] px-3 py-2 text-xs text-[#4e5953] dark:bg-[#18211e] dark:text-[#9eb0a6]">
+            <p className="rounded-lg bg-[#FAF8F4] px-3 py-2 text-xs text-[#617364] dark:bg-[#0D1510] dark:text-[#A7B8AA]">
               Delivery note: {order.notes}
             </p>
           )}
         </div>
 
-        <div className="mt-5 border-t border-[#e2e6e1] pt-4 dark:border-[#25302c]">
+        <div className="mt-5 border-t border-[#EAE5DB] pt-4 dark:border-[#263B2D]">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-[#e2e6e1] text-left text-xs text-[#4e5953] dark:border-[#25302c] dark:text-[#9eb0a6]">
+              <tr className="border-b border-[#EAE5DB] text-left text-xs text-[#617364] dark:border-[#263B2D] dark:text-[#A7B8AA]">
                 <th className="pb-2 font-medium">Dish</th>
                 <th className="pb-2 text-center font-medium">Qty</th>
                 <th className="pb-2 text-right font-medium">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eef1ee] dark:divide-[#1f2925]">
+            <tbody className="divide-y divide-[#F3EFE7] dark:divide-[#192A20]">
               {order.items.map((item) => (
                 <tr key={item.menuItemId}>
-                  <td className="py-2.5 text-[#141715] dark:text-[#edf2ef]">
+                  <td className="py-2.5 text-[#18261B] dark:text-[#F4F5EF]">
                     <span className="font-medium">{item.name}</span>
-                    <span className="ml-2 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                    <span className="ml-2 text-xs text-[#617364] dark:text-[#A7B8AA]">
                       {item.isVeg ? 'Veg' : 'Non-Veg'}
                     </span>
                   </td>
-                  <td className="font-mono-tabular py-2.5 text-center text-[#4e5953] dark:text-[#9eb0a6]">
+                  <td className="font-mono-tabular py-2.5 text-center text-[#617364] dark:text-[#A7B8AA]">
                     {item.qty}
                   </td>
-                  <td className="font-mono-tabular py-2.5 text-right font-medium text-[#141715] dark:text-[#edf2ef]">
+                  <td className="font-mono-tabular py-2.5 text-right font-semibold text-[#18261B] dark:text-[#F4F5EF]">
                     {formatInr(item.price * item.qty)}
                   </td>
                 </tr>
@@ -110,20 +110,20 @@ export function OrderReceiptModal({ order, onClose }: OrderReceiptModalProps) {
             </tbody>
           </table>
 
-          <div className="mt-4 grid gap-1.5 border-t border-[#e2e6e1] pt-3 text-xs dark:border-[#25302c]">
-            <div className="flex justify-between text-[#4e5953] dark:text-[#9eb0a6]">
+          <div className="mt-4 grid gap-1.5 border-t border-[#EAE5DB] pt-3 text-xs dark:border-[#263B2D]">
+            <div className="flex justify-between text-[#617364] dark:text-[#A7B8AA]">
               <span>Item subtotal</span>
               <span className="font-mono-tabular">{formatInr(order.subtotal)}</span>
             </div>
-            <div className="flex justify-between text-[#4e5953] dark:text-[#9eb0a6]">
+            <div className="flex justify-between text-[#617364] dark:text-[#A7B8AA]">
               <span>Delivery fee</span>
               <span className="font-mono-tabular">{formatInr(order.deliveryFee)}</span>
             </div>
-            <div className="flex justify-between text-[#4e5953] dark:text-[#9eb0a6]">
+            <div className="flex justify-between text-[#617364] dark:text-[#A7B8AA]">
               <span>GST (5%)</span>
               <span className="font-mono-tabular">{formatInr(order.tax)}</span>
             </div>
-            <div className="mt-1 flex justify-between border-t border-[#e2e6e1] pt-2 text-sm font-semibold text-[#141715] dark:border-[#25302c] dark:text-[#edf2ef]">
+            <div className="mt-1 flex justify-between border-t border-[#EAE5DB] pt-2 text-sm font-bold text-[#18261B] dark:border-[#263B2D] dark:text-[#F4F5EF]">
               <span>Total</span>
               <span className="font-mono-tabular">{formatInr(order.total)}</span>
             </div>
@@ -134,7 +134,7 @@ export function OrderReceiptModal({ order, onClose }: OrderReceiptModalProps) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6ddd8] px-3.5 py-2 text-xs font-medium text-[#141715] transition-colors hover:bg-[#f7f7f5] whitespace-nowrap shrink-0 dark:border-[#283530] dark:text-[#edf2ef] dark:hover:bg-[#18211e]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E3DED3] px-3.5 py-2 text-xs font-medium text-[#18261B] transition-colors hover:bg-[#ECF4EE] whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:text-[#F4F5EF] dark:hover:bg-[#192A20]"
           >
             <Printer className="h-3.5 w-3.5" />
             Print receipt
@@ -142,7 +142,7 @@ export function OrderReceiptModal({ order, onClose }: OrderReceiptModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-[#0f6b4b] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0b543b] whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510]"
+            className="rounded-lg bg-[#C2410C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
           >
             Done
           </button>

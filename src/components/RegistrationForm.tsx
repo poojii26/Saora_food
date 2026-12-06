@@ -100,21 +100,21 @@ export function RegistrationForm({
 
   if (createdUser) {
     return (
-      <div className="rounded-xl border border-[#d4e5dc] bg-[#f2f8f5] p-6 dark:border-[#244336] dark:bg-[#10221b]">
+      <div className="rounded-xl border border-[#C6DBC9] bg-[#ECF4EE] p-6 dark:border-[#2C4B36] dark:bg-[#142119]">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0f6b4b] dark:text-[#34d399]" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1E6B3A] dark:text-[#4ADE80]" />
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+            <h3 className="font-display text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
               {createdLabel}
             </h3>
-            <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
-              Signed up as <span className="font-medium">{createdUser.name}</span> ({createdUser.email}).
+            <p className="mt-1 text-sm text-[#4F6253] dark:text-[#A7B8AA]">
+              Signed up as <span className="font-semibold">{createdUser.name}</span> ({createdUser.email}).
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => onEnterPortal(createdUser)}
-                className="rounded-lg bg-[#0f6b4b] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#0b543b] whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510] dark:hover:bg-[#4ade80]"
+                className="rounded-lg bg-[#C2410C] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
               >
                 {createdUser.role === 'OWNER'
                   ? 'Open kitchen dashboard'
@@ -132,7 +132,7 @@ export function RegistrationForm({
                   setPassword('');
                   setConfirmPassword('');
                 }}
-                className="rounded-lg border border-[#d6ddd8] px-4 py-2 text-sm font-medium text-[#141715] transition-colors hover:bg-white whitespace-nowrap shrink-0 dark:border-[#283530] dark:text-[#edf2ef] dark:hover:bg-[#19231f]"
+                className="rounded-lg border border-[#E3DED3] px-4 py-2 text-sm font-medium text-[#18261B] transition-colors hover:bg-white whitespace-nowrap shrink-0 dark:border-[#263B2D] dark:text-[#F4F5EF] dark:hover:bg-[#192A20]"
               >
                 Register another account
               </button>
@@ -145,17 +145,17 @@ export function RegistrationForm({
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
-      <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#eef1ee] p-1 dark:bg-[#18211e]">
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F3EFE7] p-1 dark:bg-[#0D1510]">
         <button
           type="button"
           onClick={() => {
             setAccountType('customer');
             setErrors({});
           }}
-          className={`rounded-md py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+          className={`rounded-lg py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
             accountType === 'customer'
-              ? 'bg-white text-[#141715] shadow-xs dark:bg-[#0f6b4b] dark:text-white'
-              : 'text-[#4e5953] hover:text-[#141715] dark:text-[#9eb0a6] dark:hover:text-[#edf2ef]'
+              ? 'bg-white text-[#18261B] shadow-xs dark:bg-[#1E6B3A] dark:text-white'
+              : 'text-[#4F6253] hover:text-[#18261B] dark:text-[#A7B8AA] dark:hover:text-[#F4F5EF]'
           }`}
         >
           Customer account
@@ -166,10 +166,10 @@ export function RegistrationForm({
             setAccountType('owner');
             setErrors({});
           }}
-          className={`rounded-md py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+          className={`rounded-lg py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
             accountType === 'owner'
-              ? 'bg-white text-[#141715] shadow-xs dark:bg-[#0f6b4b] dark:text-white'
-              : 'text-[#4e5953] hover:text-[#141715] dark:text-[#9eb0a6] dark:hover:text-[#edf2ef]'
+              ? 'bg-white text-[#18261B] shadow-xs dark:bg-[#1E6B3A] dark:text-white'
+              : 'text-[#4F6253] hover:text-[#18261B] dark:text-[#A7B8AA] dark:hover:text-[#F4F5EF]'
           }`}
         >
           Restaurant partner
@@ -179,7 +179,7 @@ export function RegistrationForm({
       {errors.form && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg bg-[#fde8e6] px-3 py-2 text-xs font-medium text-[#a62619] dark:bg-[#3a1613] dark:text-[#ff948a]"
+          className="flex items-start gap-2 rounded-lg bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#B91C1C] dark:bg-[#3A1613] dark:text-[#FCA5A5]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{errors.form}</span>
@@ -188,7 +188,7 @@ export function RegistrationForm({
 
       <div className={`grid gap-3 ${compact ? 'sm:grid-cols-1' : 'sm:grid-cols-2'}`}>
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+          <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
             {accountType === 'owner' ? 'Owner full name' : 'Full name'}
           </label>
           <input
@@ -197,15 +197,15 @@ export function RegistrationForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Rohan Deshmukh"
-            className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+            className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
           />
           {errors.name && (
-            <p className="mt-1 text-xs text-[#a62619] dark:text-[#ff948a]">{errors.name}</p>
+            <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.name}</p>
           )}
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+          <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
             Mobile number
           </label>
           <input
@@ -214,16 +214,16 @@ export function RegistrationForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98450 12345"
-            className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+            className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
           />
           {errors.phone && (
-            <p className="mt-1 text-xs text-[#a62619] dark:text-[#ff948a]">{errors.phone}</p>
+            <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.phone}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+        <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
           Email address
         </label>
         <input
@@ -232,16 +232,16 @@ export function RegistrationForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+          className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
         />
         {errors.email && (
-          <p className="mt-1 text-xs text-[#a62619] dark:text-[#ff948a]">{errors.email}</p>
+          <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.email}</p>
         )}
       </div>
 
       {accountType === 'customer' ? (
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+          <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
             Default delivery address
           </label>
           <input
@@ -250,17 +250,17 @@ export function RegistrationForm({
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             placeholder="Flat / Street / Neighborhood, Bengaluru"
-            className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+            className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
           />
           {errors.address && (
-            <p className="mt-1 text-xs text-[#a62619] dark:text-[#ff948a]">{errors.address}</p>
+            <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.address}</p>
           )}
         </div>
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+              <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                 Restaurant name
               </label>
               <input
@@ -269,16 +269,16 @@ export function RegistrationForm({
                 value={restaurantName}
                 onChange={(e) => setRestaurantName(e.target.value)}
                 placeholder="e.g. Coastal Curry House"
-                className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+                className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
               />
               {errors.restaurantName && (
-                <p className="mt-1 text-xs text-[#a62619] dark:text-[#ff948a]">
+                <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">
                   {errors.restaurantName}
                 </p>
               )}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+              <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                 Primary cuisine
               </label>
               <input
@@ -287,17 +287,17 @@ export function RegistrationForm({
                 value={cuisine}
                 onChange={(e) => setCuisine(e.target.value)}
                 placeholder="e.g. Mangalorean Seafood"
-                className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+                className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
               />
               {errors.cuisine && (
-                <p className="mt-1 text-xs text-[#a62619] dark:text-[#ff948a]">{errors.cuisine}</p>
+                <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.cuisine}</p>
               )}
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+              <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                 Area
               </label>
               <input
@@ -306,14 +306,14 @@ export function RegistrationForm({
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
                 placeholder="Indiranagar"
-                className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+                className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
               />
               {errors.area && (
-                <p className="mt-1 text-xs text-[#a62619] dark:text-[#ff948a]">{errors.area}</p>
+                <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.area}</p>
               )}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+              <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                 Avg. delivery (min)
               </label>
               <input
@@ -323,11 +323,11 @@ export function RegistrationForm({
                 required
                 value={deliveryTimeMins}
                 onChange={(e) => setDeliveryTimeMins(e.target.value)}
-                className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+                className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+              <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
                 Min. order (₹)
               </label>
               <input
@@ -337,13 +337,13 @@ export function RegistrationForm({
                 required
                 value={minOrder}
                 onChange={(e) => setMinOrder(e.target.value)}
-                className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+                className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+            <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
               Kitchen description
             </label>
             <input
@@ -351,7 +351,7 @@ export function RegistrationForm({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Signature specialties, sourcing, or preparation notes"
-              className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+              className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
             />
           </div>
         </>
@@ -359,7 +359,7 @@ export function RegistrationForm({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+          <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
             Password
           </label>
           <input
@@ -369,15 +369,15 @@ export function RegistrationForm({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Minimum 6 characters"
-            className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+            className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
           />
           {errors.password && (
-            <p className="mt-1 text-xs text-[#a62619] dark:text-[#ff948a]">{errors.password}</p>
+            <p className="mt-1 text-xs text-[#B91C1C] dark:text-[#FCA5A5]">{errors.password}</p>
           )}
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+          <label className="mb-1 block text-xs font-medium text-[#4F6253] dark:text-[#A7B8AA]">
             Confirm password
           </label>
           <input
@@ -387,17 +387,17 @@ export function RegistrationForm({
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Re-enter password"
-            className="w-full rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] px-3 py-2 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef] dark:focus-visible:outline-[#34d399]"
+            className="w-full rounded-lg border border-[#E3DED3] bg-[#FAF8F4] px-3 py-2 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#0D1510] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
           />
         </div>
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+      <label className="flex items-start gap-2.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
         <input
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-[#d6ddd8] text-[#0f6b4b] focus:ring-[#0f6b4b]"
+          className="mt-0.5 h-4 w-4 rounded border-[#E3DED3] text-[#1E6B3A] focus:ring-[#1E6B3A]"
         />
         <span>
           I agree to Savora order fulfillment, kitchen hygiene, and account policies.
@@ -407,7 +407,7 @@ export function RegistrationForm({
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button
           type="submit"
-          className="rounded-lg bg-[#0f6b4b] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0b543b] whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510] dark:hover:bg-[#4ade80]"
+          className="rounded-lg bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
         >
           {accountType === 'owner'
             ? 'Register kitchen & owner login'
@@ -418,7 +418,7 @@ export function RegistrationForm({
           <button
             type="button"
             onClick={onSwitchToLogin}
-            className="text-xs font-medium text-[#0f6b4b] hover:underline whitespace-nowrap shrink-0 dark:text-[#34d399]"
+            className="text-xs font-semibold text-[#1E6B3A] hover:underline whitespace-nowrap shrink-0 dark:text-[#4ADE80]"
           >
             Already have an account? Sign in
           </button>

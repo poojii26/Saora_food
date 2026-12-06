@@ -45,19 +45,24 @@ export function LandingPage({
     db.restaurants[0]?.id || 'REST-101'
   );
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCuisine, setSelectedCuisine] = useState('All');
   const [vegOnly, setVegOnly] = useState(false);
 
+  const cuisines = ['All', ...Array.from(new Set(db.restaurants.map((r) => r.cuisine)))];
+
   const filteredRestaurants = db.restaurants.filter((r) => {
+    const matchesCuisine =
+      selectedCuisine === 'All' || r.cuisine === selectedCuisine;
     const matchesSearch =
       !searchQuery.trim() ||
       r.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       r.cuisine.toLowerCase().includes(searchQuery.toLowerCase()) ||
       r.area.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesSearch;
+    return matchesCuisine && matchesSearch;
   });
 
   const activeRestaurant =
-    db.restaurants.find((r) => r.id === selectedRestId) ||
+    filteredRestaurants.find((r) => r.id === selectedRestId) ||
     filteredRestaurants[0] ||
     db.restaurants[0];
 
@@ -69,14 +74,14 @@ export function LandingPage({
   );
 
   return (
-    <div id="top" className="min-h-screen">
+    <div id="top" className="min-h-screen bg-[#FAF8F4] text-[#18261B] dark:bg-[#0D1510] dark:text-[#F4F5EF]">
       {/* 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-20 border-b border-[#e2e6e1] bg-white/90 backdrop-blur-md dark:border-[#25302c] dark:bg-[#111715]/90">
+      <header className="sticky top-0 z-20 border-b border-[#E3DED3] bg-[#FAF8F4]/90 backdrop-blur-md dark:border-[#263B2D] dark:bg-[#0D1510]/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-3.5">
           {/* Zone 1: Brand wordmark */}
           <a
             href="#top"
-            className="font-display text-xl font-semibold tracking-tight text-[#141715] whitespace-nowrap shrink-0 dark:text-[#edf2ef]"
+            className="font-display text-xl font-extrabold tracking-tight text-[#18261B] whitespace-nowrap shrink-0 dark:text-[#F4F5EF]"
           >
             Savora
           </a>
@@ -84,31 +89,31 @@ export function LandingPage({
           {/* Zone 2: 4 concise single-line text links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 text-sm font-medium text-[#4e5953] md:flex dark:text-[#9eb0a6]"
+            className="hidden items-center gap-6 text-sm font-medium text-[#4F6253] md:flex dark:text-[#A7B8AA]"
           >
             <a
               href="#kitchens"
-              className="hover:text-[#141715] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#edf2ef]"
+              className="hover:text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#FB923C]"
             >
               Kitchens
             </a>
             <a
               href="#register"
-              className="hover:text-[#141715] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#edf2ef]"
+              className="hover:text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#FB923C]"
             >
               Register
             </a>
             <button
               type="button"
               onClick={() => onOpenPortal('OWNER', 'login')}
-              className="hover:text-[#141715] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#edf2ef]"
+              className="hover:text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#FB923C]"
             >
               Restaurant portal
             </button>
             <button
               type="button"
               onClick={() => onOpenPortal('ADMIN', 'login')}
-              className="hover:text-[#141715] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#edf2ef]"
+              className="hover:text-[#C2410C] hover:underline underline-offset-4 whitespace-nowrap shrink-0 dark:hover:text-[#FB923C]"
             >
               Admin console
             </button>
@@ -118,7 +123,7 @@ export function LandingPage({
           <button
             type="button"
             onClick={() => onOpenPortal('CUSTOMER', 'login')}
-            className="rounded-lg bg-[#0f6b4b] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0b543b] whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510] dark:hover:bg-[#4ade80]"
+            className="rounded-lg bg-[#C2410C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
           >
             Order food
           </button>
@@ -126,93 +131,99 @@ export function LandingPage({
       </header>
 
       {/* Section 1: Storefront Hero */}
-      <section className="mx-auto max-w-6xl px-6 pb-14 pt-10 lg:pt-14">
-        <div className="grid items-stretch gap-10 lg:grid-cols-12">
-          <div className="flex flex-col justify-between lg:col-span-6">
-            <div>
-              <p className="text-xs font-medium text-[#0f6b4b] dark:text-[#34d399]">
-                Bengaluru Kitchen Network · Fresh Dispatch
-              </p>
-              <h1
-                style={{ textWrap: 'balance' }}
-                className="font-display mt-3 text-[clamp(2.25rem,4vw,3.4rem)] font-semibold leading-[1.08] tracking-tight text-[#141715] dark:text-[#edf2ef]"
-              >
-                Neighborhood kitchens, delivered hot to your table.
-              </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4e5953] dark:text-[#9eb0a6]">
-                Order curated meals from independent local restaurants, manage live menus as a kitchen owner, or oversee users and dispatches in one unified platform.
-              </p>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF7ED]/80 via-[#FAF8F4] to-[#ECF4EE]/70 dark:from-[#1B160F]/70 dark:via-[#0D1510] dark:to-[#112016]/80">
+        <div className="mx-auto max-w-6xl px-6 pb-14 pt-10 lg:pt-14">
+          <div className="grid items-stretch gap-10 lg:grid-cols-12">
+            <div className="flex flex-col justify-between lg:col-span-6">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-[#1E6B3A] dark:text-[#4ADE80]">
+                  Bengaluru Artisan Kitchens · Live Delivery
+                </p>
+                <h1
+                  style={{ textWrap: 'balance' }}
+                  className="font-display mt-3 text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold leading-[1.06] tracking-tight text-[#18261B] dark:text-[#F4F5EF]"
+                >
+                  Freshly crafted meals from{' '}
+                  <span className="text-[#C2410C] dark:text-[#FB923C]">
+                    neighborhood
+                  </span>{' '}
+                  kitchens.
+                </h1>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4F6253] dark:text-[#A7B8AA]">
+                  Discover chef-led local kitchens, order with transparent pricing and live tracking, publish dishes as a restaurant partner, or oversee users in the admin suite.
+                </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenPortal('CUSTOMER', 'login')}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#0f6b4b] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#0b543b] whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510] dark:hover:bg-[#4ade80]"
-                >
-                  Sign in to order
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenPortal('OWNER', 'login')}
-                  className="rounded-lg border border-[#d6ddd8] bg-white px-5 py-2.5 text-sm font-medium text-[#141715] transition-colors hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530] dark:bg-[#141a18] dark:text-[#edf2ef] dark:hover:bg-[#1e2824]"
-                >
-                  Restaurant owner login
-                </button>
-                <button
-                  type="button"
-                  onClick={onToggleTheme}
-                  aria-label="Toggle color theme"
-                  className="rounded-lg border border-[#d6ddd8] bg-white p-2.5 text-[#4e5953] transition-colors hover:text-[#141715] dark:border-[#283530] dark:bg-[#141a18] dark:text-[#9eb0a6] dark:hover:text-[#edf2ef]"
-                >
-                  {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                </button>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onOpenPortal('CUSTOMER', 'login')}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
+                  >
+                    Sign in to order
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenPortal('OWNER', 'login')}
+                    className="rounded-xl border border-[#C6DBC9] bg-[#ECF4EE] px-5 py-2.5 text-sm font-semibold text-[#18261B] transition-colors hover:bg-[#DFECE2] whitespace-nowrap shrink-0 dark:border-[#2C4B36] dark:bg-[#192D20] dark:text-[#F4F5EF] dark:hover:bg-[#213B2A]"
+                  >
+                    Restaurant owner login
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onToggleTheme}
+                    aria-label="Toggle color theme"
+                    className="rounded-xl border border-[#E3DED3] bg-white p-2.5 text-[#4F6253] transition-colors hover:text-[#18261B] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#A7B8AA] dark:hover:text-[#F4F5EF]"
+                  >
+                    {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#E3DED3] pt-6 dark:border-[#263B2D]">
+                <div>
+                  <div className="font-display font-mono-tabular text-2xl font-bold text-[#C2410C] dark:text-[#FB923C]">
+                    {db.restaurants.length}
+                  </div>
+                  <div className="mt-0.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
+                    Artisan kitchens
+                  </div>
+                </div>
+                <div>
+                  <div className="font-display font-mono-tabular text-2xl font-bold text-[#1E6B3A] dark:text-[#4ADE80]">
+                    {db.menuItems.filter((m) => m.isAvailable).length}
+                  </div>
+                  <div className="mt-0.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
+                    Dishes available
+                  </div>
+                </div>
+                <div>
+                  <div className="font-display font-mono-tabular text-2xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
+                    28 min
+                  </div>
+                  <div className="mt-0.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
+                    Avg. dispatch
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#e2e6e1] pt-6 dark:border-[#25302c]">
-              <div>
-                <div className="font-display font-mono-tabular text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
-                  {db.restaurants.length}
-                </div>
-                <div className="mt-0.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-                  Partner kitchens
-                </div>
+            <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-[#E3DED3] bg-[#142119] lg:col-span-6 dark:border-[#263B2D]">
+              <img
+                src={HERO_BANNER_IMAGE}
+                alt="Curated spread of saffron biryani, wood-fired margherita pizza, and grilled skewers"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover lg:h-full"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1510]/90 via-[#0D1510]/35 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                <p className="text-xs font-semibold text-[#FDBA74]">
+                  Chef&apos;s Table Dispatch · Indiranagar &amp; Koramangala
+                </p>
+                <p className="font-display mt-1 text-xl font-bold">
+                  Cooked fresh to order with live kitchen tracking
+                </p>
               </div>
-              <div>
-                <div className="font-display font-mono-tabular text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
-                  {db.menuItems.filter((m) => m.isAvailable).length}
-                </div>
-                <div className="mt-0.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-                  Dishes ready
-                </div>
-              </div>
-              <div>
-                <div className="font-display font-mono-tabular text-2xl font-semibold text-[#141715] dark:text-[#edf2ef]">
-                  28 min
-                </div>
-                <div className="mt-0.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-                  Avg. dispatch
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative min-h-[300px] overflow-hidden rounded-2xl border border-[#e2e6e1] bg-[#141a18] lg:col-span-6 dark:border-[#25302c]">
-            <img
-              src={HERO_BANNER_IMAGE}
-              alt="Curated spread of biryani, wood-fired margherita pizza, and grilled skewers"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover lg:h-full"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-              <p className="text-xs font-medium text-white/80">
-                Featured Tonight · Indiranagar &amp; Koramangala
-              </p>
-              <p className="font-display mt-1 text-lg font-semibold">
-                Freshly cooked to order with live kitchen tracking
-              </p>
             </div>
           </div>
         </div>
@@ -221,39 +232,39 @@ export function LandingPage({
       {/* Section 2: Curated Kitchens & Live Menu Browser */}
       <section
         id="kitchens"
-        className="border-t border-[#e2e6e1] bg-white py-14 dark:border-[#25302c] dark:bg-[#111715]"
+        className="border-t border-[#E3DED3] bg-white py-14 dark:border-[#263B2D] dark:bg-[#111C15]"
       >
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="font-display text-2xl font-semibold text-[#141715] sm:text-3xl dark:text-[#edf2ef]">
+              <h2 className="font-display text-2xl font-bold text-[#18261B] sm:text-3xl dark:text-[#F4F5EF]">
                 Browse kitchens &amp; menus
               </h2>
-              <p className="mt-1 text-sm text-[#4e5953] dark:text-[#9eb0a6]">
-                Select any restaurant to preview live dishes, prices, and prep times.
+              <p className="mt-1 text-sm text-[#617364] dark:text-[#A7B8AA]">
+                Select any restaurant to preview live dishes, prep times, and prices.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4e5953] dark:text-[#9eb0a6]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#617364] dark:text-[#A7B8AA]" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search kitchen or cuisine"
                   aria-label="Search kitchens"
-                  className="rounded-lg border border-[#d6ddd8] bg-[#f7f7f5] py-2 pl-9 pr-3 text-sm text-[#141715] focus-visible:outline-2 focus-visible:outline-[#0f6b4b] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]"
+                  className="rounded-xl border border-[#E3DED3] bg-[#FAF8F4] py-2 pl-9 pr-3 text-sm text-[#18261B] focus-visible:outline-2 focus-visible:outline-[#C2410C] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#F4F5EF] dark:focus-visible:outline-[#F97316]"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={() => setVegOnly((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   vegOnly
-                    ? 'border-[#0f6b4b] bg-[#0f6b4b] text-white dark:border-[#34d399] dark:bg-[#34d399] dark:text-[#091510]'
-                    : 'border-[#d6ddd8] bg-[#f7f7f5] text-[#141715] hover:bg-[#eef1ee] dark:border-[#283530] dark:bg-[#18211e] dark:text-[#edf2ef]'
+                    ? 'border-[#1E6B3A] bg-[#1E6B3A] text-white dark:border-[#4ADE80] dark:bg-[#4ADE80] dark:text-[#0D1510]'
+                    : 'border-[#E3DED3] bg-[#FAF8F4] text-[#18261B] hover:bg-[#ECF4EE] dark:border-[#263B2D] dark:bg-[#142119] dark:text-[#F4F5EF] dark:hover:bg-[#192A20]'
                 }`}
               >
                 <Leaf className="h-3.5 w-3.5" />
@@ -262,7 +273,25 @@ export function LandingPage({
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Interactive Cuisine Filter Tabs */}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            {cuisines.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setSelectedCuisine(c)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  selectedCuisine === c
+                    ? 'bg-[#C2410C] text-white dark:bg-[#F97316] dark:text-[#0D1510]'
+                    : 'bg-[#F3EFE7] text-[#4F6253] hover:bg-[#ECF4EE] hover:text-[#18261B] dark:bg-[#142119] dark:text-[#A7B8AA] dark:hover:bg-[#192A20]'
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {filteredRestaurants.map((rest) => {
               const isSelected = activeRestaurant?.id === rest.id;
               return (
@@ -270,13 +299,13 @@ export function LandingPage({
                   key={rest.id}
                   type="button"
                   onClick={() => setSelectedRestId(rest.id)}
-                  className={`group overflow-hidden rounded-xl border text-left transition-all duration-150 hover:-translate-y-0.5 ${
+                  className={`group overflow-hidden rounded-2xl border text-left transition-all duration-150 hover:-translate-y-0.5 ${
                     isSelected
-                      ? 'border-[#0f6b4b] bg-[#f4f8f6] shadow-sm dark:border-[#34d399] dark:bg-[#15211c]'
-                      : 'border-[#e2e6e1] bg-white hover:shadow-sm dark:border-[#25302c] dark:bg-[#141a18]'
+                      ? 'border-[#C2410C] bg-[#FFF7ED] shadow-sm dark:border-[#F97316] dark:bg-[#1D2418]'
+                      : 'border-[#E3DED3] bg-[#FAF8F4] hover:border-[#C6DBC9] hover:shadow-sm dark:border-[#263B2D] dark:bg-[#142119]'
                   }`}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#e8ece8] dark:bg-[#1c2622]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE5DB] dark:bg-[#192A20]">
                     {rest.bannerUrl ? (
                       <img
                         src={rest.bannerUrl}
@@ -286,24 +315,24 @@ export function LandingPage({
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center">
-                        <UtensilsCrossed className="h-8 w-8 text-[#0f6b4b]" />
+                        <UtensilsCrossed className="h-8 w-8 text-[#C2410C]" />
                       </div>
                     )}
                   </div>
                   <div className="p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="truncate font-display text-base font-semibold text-[#141715] dark:text-[#edf2ef]">
+                      <h3 className="truncate font-display text-base font-bold text-[#18261B] dark:text-[#F4F5EF]">
                         {rest.name}
                       </h3>
-                      <span className="font-mono-tabular inline-flex items-center gap-1 text-xs font-semibold text-[#0f6b4b] shrink-0 dark:text-[#34d399]">
+                      <span className="font-mono-tabular inline-flex items-center gap-1 text-xs font-bold text-[#C2410C] shrink-0 dark:text-[#FB923C]">
                         <Star className="h-3.5 w-3.5 fill-current" />
                         {rest.rating.toFixed(1)}
                       </span>
                     </div>
-                    <p className="mt-1 truncate text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                    <p className="mt-1 truncate text-xs text-[#617364] dark:text-[#A7B8AA]">
                       {rest.cuisine}
                     </p>
-                    <div className="mt-2.5 flex items-center gap-2 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                    <div className="mt-2.5 flex items-center gap-2 text-xs text-[#617364] dark:text-[#A7B8AA]">
                       <span>{rest.area}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono-tabular inline-flex items-center gap-1">
@@ -311,7 +340,13 @@ export function LandingPage({
                         {rest.deliveryTimeMins}m
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-mono-tabular">
+                      <span
+                        className={`font-mono-tabular font-semibold ${
+                          rest.isOpen
+                            ? 'text-[#1E6B3A] dark:text-[#4ADE80]'
+                            : 'text-[#B91C1C] dark:text-[#FCA5A5]'
+                        }`}
+                      >
                         {rest.isOpen ? 'Open' : 'Closed'}
                       </span>
                     </div>
@@ -322,31 +357,31 @@ export function LandingPage({
           </div>
 
           {activeRestaurant && (
-            <div className="mt-10 rounded-2xl border border-[#e2e6e1] bg-[#f7f7f5] p-6 dark:border-[#25302c] dark:bg-[#141a18]">
-              <div className="flex flex-col justify-between gap-4 border-b border-[#e2e6e1] pb-4 sm:flex-row sm:items-center dark:border-[#25302c]">
+            <div className="mt-10 rounded-2xl border border-[#E3DED3] bg-[#FAF8F4] p-6 dark:border-[#263B2D] dark:bg-[#142119]">
+              <div className="flex flex-col justify-between gap-4 border-b border-[#E3DED3] pb-4 sm:flex-row sm:items-center dark:border-[#263B2D]">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                  <div className="flex items-center gap-2 text-xs text-[#617364] dark:text-[#A7B8AA]">
                     <span>{activeRestaurant.area}</span>
                     <span aria-hidden="true">·</span>
                     <span>{activeRestaurant.cuisine}</span>
                     <span aria-hidden="true">·</span>
                     <span>Min order {formatInr(activeRestaurant.minOrder)}</span>
                   </div>
-                  <h3 className="font-display mt-1 text-xl font-semibold text-[#141715] dark:text-[#edf2ef]">
+                  <h3 className="font-display mt-1 text-xl font-bold text-[#18261B] dark:text-[#F4F5EF]">
                     {activeRestaurant.name} — Menu
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => onOpenPortal('CUSTOMER', 'login')}
-                  className="rounded-lg bg-[#0f6b4b] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0b543b] whitespace-nowrap shrink-0 dark:bg-[#34d399] dark:text-[#091510]"
+                  className="rounded-xl bg-[#C2410C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#9A3412] whitespace-nowrap shrink-0 dark:bg-[#F97316] dark:text-[#0D1510] dark:hover:bg-[#FB923C]"
                 >
                   Sign in to order from this kitchen
                 </button>
               </div>
 
               {activeMenu.length === 0 ? (
-                <p className="py-8 text-center text-sm text-[#4e5953] dark:text-[#9eb0a6]">
+                <p className="py-8 text-center text-sm text-[#617364] dark:text-[#A7B8AA]">
                   No matching dishes available right now. Try disabling the Veg-only filter.
                 </p>
               ) : (
@@ -354,11 +389,17 @@ export function LandingPage({
                   {activeMenu.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-start justify-between gap-4 rounded-xl border border-[#e2e6e1] bg-white p-4 dark:border-[#25302c] dark:bg-[#111715]"
+                      className="flex items-start justify-between gap-4 rounded-xl border border-[#E3DED3] bg-white p-4 dark:border-[#263B2D] dark:bg-[#111C15]"
                     >
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-                          <span className="font-medium text-[#0f6b4b] dark:text-[#34d399]">
+                        <div className="flex items-center gap-2 text-xs text-[#617364] dark:text-[#A7B8AA]">
+                          <span
+                            className={`font-semibold ${
+                              item.isVeg
+                                ? 'text-[#1E6B3A] dark:text-[#4ADE80]'
+                                : 'text-[#C2410C] dark:text-[#FB923C]'
+                            }`}
+                          >
                             {item.isVeg ? 'Veg' : 'Non-Veg'}
                           </span>
                           <span aria-hidden="true">·</span>
@@ -366,21 +407,21 @@ export function LandingPage({
                           <span aria-hidden="true">·</span>
                           <span>{item.prepTimeMins} min</span>
                         </div>
-                        <h4 className="mt-1 text-sm font-semibold text-[#141715] dark:text-[#edf2ef]">
+                        <h4 className="mt-1 text-sm font-bold text-[#18261B] dark:text-[#F4F5EF]">
                           {item.name}
                         </h4>
-                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#4e5953] dark:text-[#9eb0a6]">
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#617364] dark:text-[#A7B8AA]">
                           {item.description}
                         </p>
                       </div>
                       <div className="flex flex-col items-end gap-2 shrink-0">
-                        <span className="font-mono-tabular text-sm font-semibold text-[#141715] dark:text-[#edf2ef]">
+                        <span className="font-mono-tabular text-sm font-bold text-[#18261B] dark:text-[#F4F5EF]">
                           {formatInr(item.price)}
                         </span>
                         <button
                           type="button"
                           onClick={() => onOpenPortal('CUSTOMER', 'login')}
-                          className="rounded-lg border border-[#d6ddd8] px-3 py-1.5 text-xs font-medium text-[#141715] transition-colors hover:bg-[#eef1ee] whitespace-nowrap shrink-0 dark:border-[#283530] dark:text-[#edf2ef] dark:hover:bg-[#1e2824]"
+                          className="rounded-lg border border-[#C6DBC9] bg-[#ECF4EE] px-3 py-1.5 text-xs font-semibold text-[#1E6B3A] transition-colors hover:bg-[#1E6B3A] hover:text-white whitespace-nowrap shrink-0 dark:border-[#2C4B36] dark:bg-[#192D20] dark:text-[#4ADE80] dark:hover:bg-[#4ADE80] dark:hover:text-[#0D1510]"
                         >
                           Order
                         </button>
@@ -397,15 +438,15 @@ export function LandingPage({
       {/* Section 3: Account Registration & Role Portals */}
       <section
         id="register"
-        className="border-t border-[#e2e6e1] py-14 dark:border-[#25302c]"
+        className="border-t border-[#E3DED3] bg-[#FAF8F4] py-14 dark:border-[#263B2D] dark:bg-[#0D1510]"
       >
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-2xl font-semibold text-[#141715] sm:text-3xl dark:text-[#edf2ef]">
+              <h2 className="font-display text-2xl font-bold text-[#18261B] sm:text-3xl dark:text-[#F4F5EF]">
                 Three dedicated portals, one database
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#4e5953] dark:text-[#9eb0a6]">
+              <p className="mt-3 text-sm leading-relaxed text-[#4F6253] dark:text-[#A7B8AA]">
                 Customers sign up to browse kitchens and place orders. Restaurant owners log in to publish new dishes and manage prep status. Administrators monitor user logins, accounts, and platform orders.
               </p>
 
@@ -413,67 +454,67 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={() => onOpenPortal('CUSTOMER', 'login')}
-                  className="flex items-center justify-between rounded-xl border border-[#e2e6e1] bg-white p-4 text-left transition-colors hover:border-[#0f6b4b] dark:border-[#25302c] dark:bg-[#141a18] dark:hover:border-[#34d399]"
+                  className="flex items-center justify-between rounded-xl border border-[#E3DED3] bg-white p-4 text-left transition-colors hover:border-[#C2410C] dark:border-[#263B2D] dark:bg-[#142119] dark:hover:border-[#F97316]"
                 >
                   <div className="flex items-center gap-3">
-                    <UtensilsCrossed className="h-5 w-5 text-[#0f6b4b] dark:text-[#34d399]" />
+                    <UtensilsCrossed className="h-5 w-5 text-[#C2410C] dark:text-[#FB923C]" />
                     <div>
-                      <div className="text-sm font-semibold text-[#141715] dark:text-[#edf2ef]">
+                      <div className="text-sm font-bold text-[#18261B] dark:text-[#F4F5EF]">
                         Customer Ordering Portal
                       </div>
-                      <div className="text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                      <div className="text-xs text-[#617364] dark:text-[#A7B8AA]">
                         Browse menus, add to cart, checkout, and track live delivery
                       </div>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-[#4e5953]" />
+                  <ArrowRight className="h-4 w-4 text-[#617364]" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenPortal('OWNER', 'login')}
-                  className="flex items-center justify-between rounded-xl border border-[#e2e6e1] bg-white p-4 text-left transition-colors hover:border-[#0f6b4b] dark:border-[#25302c] dark:bg-[#141a18] dark:hover:border-[#34d399]"
+                  className="flex items-center justify-between rounded-xl border border-[#E3DED3] bg-white p-4 text-left transition-colors hover:border-[#1E6B3A] dark:border-[#263B2D] dark:bg-[#142119] dark:hover:border-[#4ADE80]"
                 >
                   <div className="flex items-center gap-3">
-                    <Store className="h-5 w-5 text-[#0f6b4b] dark:text-[#34d399]" />
+                    <Store className="h-5 w-5 text-[#1E6B3A] dark:text-[#4ADE80]" />
                     <div>
-                      <div className="text-sm font-semibold text-[#141715] dark:text-[#edf2ef]">
+                      <div className="text-sm font-bold text-[#18261B] dark:text-[#F4F5EF]">
                         Restaurant Owner Portal
                       </div>
-                      <div className="text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                      <div className="text-xs text-[#617364] dark:text-[#A7B8AA]">
                         Add new food listings, update stock, and dispatch orders
                       </div>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-[#4e5953]" />
+                  <ArrowRight className="h-4 w-4 text-[#617364]" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenPortal('ADMIN', 'login')}
-                  className="flex items-center justify-between rounded-xl border border-[#e2e6e1] bg-white p-4 text-left transition-colors hover:border-[#0f6b4b] dark:border-[#25302c] dark:bg-[#141a18] dark:hover:border-[#34d399]"
+                  className="flex items-center justify-between rounded-xl border border-[#E3DED3] bg-white p-4 text-left transition-colors hover:border-[#C2410C] dark:border-[#263B2D] dark:bg-[#142119] dark:hover:border-[#F97316]"
                 >
                   <div className="flex items-center gap-3">
-                    <ShieldCheck className="h-5 w-5 text-[#0f6b4b] dark:text-[#34d399]" />
+                    <ShieldCheck className="h-5 w-5 text-[#C2410C] dark:text-[#FB923C]" />
                     <div>
-                      <div className="text-sm font-semibold text-[#141715] dark:text-[#edf2ef]">
+                      <div className="text-sm font-bold text-[#18261B] dark:text-[#F4F5EF]">
                         Admin Operations Console
                       </div>
-                      <div className="text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+                      <div className="text-xs text-[#617364] dark:text-[#A7B8AA]">
                         Access all user logins, manage kitchen access, and audit activity
                       </div>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-[#4e5953]" />
+                  <ArrowRight className="h-4 w-4 text-[#617364]" />
                 </button>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#e2e6e1] bg-white p-6 lg:col-span-7 dark:border-[#25302c] dark:bg-[#141a18]">
-              <h3 className="font-display text-lg font-semibold text-[#141715] dark:text-[#edf2ef]">
+            <div className="rounded-2xl border border-[#E3DED3] bg-white p-6 lg:col-span-7 dark:border-[#263B2D] dark:bg-[#142119]">
+              <h3 className="font-display text-lg font-bold text-[#18261B] dark:text-[#F4F5EF]">
                 Create an account
               </h3>
-              <p className="mt-1 mb-4 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
+              <p className="mt-1 mb-4 text-xs text-[#617364] dark:text-[#A7B8AA]">
                 Register immediately as a customer or onboard your kitchen as a restaurant owner.
               </p>
               <RegistrationForm
@@ -488,36 +529,36 @@ export function LandingPage({
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#e2e6e1] bg-white py-8 dark:border-[#25302c] dark:bg-[#111715]">
+      <footer className="border-t border-[#E3DED3] bg-white py-8 dark:border-[#263B2D] dark:bg-[#111C15]">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center">
           <div>
-            <span className="font-display text-base font-semibold text-[#141715] dark:text-[#edf2ef]">
+            <span className="font-display text-base font-extrabold text-[#18261B] dark:text-[#F4F5EF]">
               Savora
             </span>
-            <p className="mt-0.5 text-xs text-[#4e5953] dark:text-[#9eb0a6]">
-              Food Delivery Marketplace &amp; Kitchen Operations
+            <p className="mt-0.5 text-xs text-[#617364] dark:text-[#A7B8AA]">
+              Online Food Delivery &amp; Management System
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#4e5953] dark:text-[#9eb0a6]">
+          <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#4F6253] dark:text-[#A7B8AA]">
             <button
               type="button"
               onClick={() => onOpenPortal('CUSTOMER', 'login')}
-              className="hover:text-[#141715] dark:hover:text-[#edf2ef]"
+              className="hover:text-[#C2410C] dark:hover:text-[#FB923C]"
             >
               Customer sign in
             </button>
             <button
               type="button"
               onClick={() => onOpenPortal('OWNER', 'login')}
-              className="hover:text-[#141715] dark:hover:text-[#edf2ef]"
+              className="hover:text-[#1E6B3A] dark:hover:text-[#4ADE80]"
             >
               Restaurant owner login
             </button>
             <button
               type="button"
               onClick={() => onOpenPortal('ADMIN', 'login')}
-              className="hover:text-[#141715] dark:hover:text-[#edf2ef]"
+              className="hover:text-[#C2410C] dark:hover:text-[#FB923C]"
             >
               Admin access
             </button>
